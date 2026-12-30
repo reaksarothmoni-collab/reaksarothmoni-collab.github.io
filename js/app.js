@@ -106,13 +106,16 @@
     if (sendEmailBtn) sendEmailBtn.href = `mailto:${profile.email}`;
 
     $("#social-links").innerHTML = profile.socials
-      .map(
-        (soc) => `
-        <a class="social-link" href="${escapeAttr(soc.url)}" target="_blank" rel="noopener noreferrer">
-          <span>${escapeHtml(soc.label)}</span>
-          <span aria-hidden="true">&nearr;</span>
-        </a>`
-      )
+      .map((soc) => {
+        const isTel = /^tel:/i.test(soc.url);
+        const targetAttrs = isTel ? "" : ' target="_blank" rel="noopener noreferrer"';
+        const suffix = isTel ? "Call" : "&nearr;";
+        return `
+        <a class="social-link" href="${escapeAttr(soc.url)}"${targetAttrs}>
+          <span>${isTel ? "Phone: " : ""}${escapeHtml(soc.label)}</span>
+          <span aria-hidden="true">${suffix}</span>
+        </a>`;
+      })
       .join("");
 
     $("#footer-year").textContent = new Date().getFullYear();

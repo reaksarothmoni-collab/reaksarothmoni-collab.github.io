@@ -22,10 +22,9 @@ window.PORTFOLIO_DATA = {
     heroImage: "assets/images/hero-cinema.jpg",
     email: "reaksarothmoni@gmail.com",
     socials: [
-      { label: "YouTube", url: "https://youtube.com", handle: "YouTube" },
-      { label: "Instagram", url: "https://instagram.com", handle: "Instagram" },
-      { label: "TikTok", url: "https://tiktok.com", handle: "TikTok" },
-      { label: "Facebook", url: "https://facebook.com", handle: "Facebook" }
+      { label: "Telegram", url: "https://t.me/ReksaRoth", handle: "@ReksaRoth" },
+      { label: "Behance", url: "https://www.behance.net/reaksa9", handle: "reaksa9" },
+      { label: "0966237917", url: "tel:+855966237917", handle: "Phone" }
     ],
     stats: [
       { value: "70+", label: "Videos Delivered" },
