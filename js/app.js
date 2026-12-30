@@ -916,6 +916,29 @@
       }
     });
 
+    // Contact QR Code switcher (Full Contact vCard vs Direct Portfolio Link)
+    $$(".qr-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const src = tab.dataset.qrSrc;
+        const label = tab.dataset.qrLabel;
+        const dlName = tab.dataset.qrFile;
+        $$(".qr-tab").forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        const img = $("#contact-qr-img");
+        const cap = $("#contact-qr-caption");
+        const dl = $("#contact-qr-download");
+        if (img && src) img.src = src;
+        if (cap && label) cap.textContent = label;
+        if (dl && src && dlName) {
+          dl.href = src;
+          dl.setAttribute("download", dlName);
+        }
+      });
+    });
+
     // Global keyboard shortcuts for modals
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
