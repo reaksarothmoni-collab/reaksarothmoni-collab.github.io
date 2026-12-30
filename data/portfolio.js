@@ -49,8 +49,8 @@ window.PORTFOLIO_DATA = {
   },
 
   // --------------------------------------------------------------------------
-  // 1. LONG-FORM VIDEO EDITING (16:9 Widescreen — Confirm Video 1 + Highlights)
-  // Categories: Commercial, Event, Documentary, Corporate, Promotion
+  // 1. LONG-FORM VIDEO EDITING (16:9 Widescreen — Confirm Video 1 + BL 1 + Highlights)
+  // Categories: Commercial, Real Estate, Event, Documentary, Corporate, Promotion
   // --------------------------------------------------------------------------
   videos: [
     // --- COMMERCIAL ---
@@ -143,6 +143,158 @@ window.PORTFOLIO_DATA = {
       videoUrl: "assets/videos/cv1-02.mp4",
       summary:
         "Dynamic site-progress showcase highlighting active build milestones with crisp daylight grading."
+    },
+
+    // --- REAL ESTATE ---
+    {
+      id: "bl1-01",
+      title: "Chnerm Villa Highlight",
+      client: "Real Estate",
+      category: "Real Estate",
+      duration: "00:53",
+      year: "2025",
+      role: "Videographer · Editor · Color Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "4K UHD · Property Highlight",
+      thumbnail: "assets/images/thumbs/bl1-01.jpg",
+      videoUrl: "assets/videos/bl1-01.mp4",
+      summary:
+        "Warm architectural villa highlight showcasing living room daylight, spatial flow, and refined interior finishes."
+    },
+    {
+      id: "bl1-02",
+      title: "Chnerm Villa Interior Tour",
+      client: "Real Estate",
+      category: "Real Estate",
+      duration: "01:15",
+      year: "2025",
+      role: "Gimbal Camera · Edit · Color",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "4K UHD · Preview Cut",
+      thumbnail: "assets/images/thumbs/bl1-02.jpg",
+      videoUrl: "assets/videos/bl1-02.mp4",
+      summary:
+        "Smooth widescreen villa walkthrough guiding viewers from grand foyer through furnished modern living areas."
+    },
+    {
+      id: "bl1-04",
+      title: "Construction Progress Voice-Over",
+      client: "Real Estate Development",
+      category: "Real Estate",
+      duration: "01:15",
+      year: "2025",
+      role: "Aerial Edit · Voice-Over Mix · Color",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Progress Update",
+      thumbnail: "assets/images/thumbs/bl1-04.jpg",
+      videoUrl: "assets/videos/bl1-04.mp4",
+      summary:
+        "Drone-led construction progress film paired with crisp voice-over narration documenting build milestones."
+    },
+    {
+      id: "bl1-08",
+      title: "Family Connection Home Film",
+      client: "Real Estate",
+      category: "Real Estate",
+      duration: "01:15",
+      year: "2025",
+      role: "Story Edit · Music Sync · Color",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Lifestyle Preview",
+      thumbnail: "assets/images/thumbs/bl1-08.jpg",
+      videoUrl: "assets/videos/bl1-08.mp4",
+      summary:
+        "Contemporary residential exterior and family lifestyle edit highlighting modern facade design."
+    },
+    {
+      id: "bl1-10",
+      title: "Kethya Villa Highlight",
+      client: "Real Estate",
+      category: "Real Estate",
+      duration: "01:15",
+      year: "2025",
+      role: "Editor · Detail Pacing · Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Property Highlight",
+      thumbnail: "assets/images/thumbs/bl1-10.jpg",
+      videoUrl: "assets/videos/bl1-10.mp4",
+      summary:
+        "Clean editorial villa showcase emphasizing interior decor details, glass reflections, and calm music pacing."
+    },
+    {
+      id: "bl1-11",
+      title: "Kethya Villa Lifestyle Film",
+      client: "Real Estate",
+      category: "Real Estate",
+      duration: "01:15",
+      year: "2025",
+      role: "Videographer · Editor · Color Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "4K UHD · Preview Cut",
+      thumbnail: "assets/images/thumbs/bl1-11.jpg",
+      videoUrl: "assets/videos/bl1-11.mp4",
+      summary:
+        "Open-plan residential lifestyle film highlighting bright living spaces, warm accents, and welcoming movement."
+    },
+    {
+      id: "bl1-13",
+      title: "Twin Villa Highlight",
+      client: "Real Estate",
+      category: "Real Estate",
+      duration: "01:07",
+      year: "2025",
+      role: "Editor · Color Grade · Audio",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "4K UHD · Property Highlight",
+      thumbnail: "assets/images/thumbs/bl1-13.jpg",
+      videoUrl: "assets/videos/bl1-13.mp4",
+      summary:
+        "High-resolution twin villa highlight capturing spacious twin layouts with clean architectural color grading."
+    },
+    {
+      id: "bl1-14",
+      title: "Chnerm Prestige Showcase",
+      client: "Real Estate",
+      category: "Real Estate",
+      duration: "01:15",
+      year: "2025",
+      role: "Edit · Presenter Pacing · Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/bl1-14.jpg",
+      videoUrl: "assets/videos/bl1-14.mp4",
+      summary:
+        "Guided prestige residence tour balancing presenter energy with sunlit interior reveal shots."
+    },
+    {
+      id: "bl1-15",
+      title: "Villa Chnerm Lifestyle Tour",
+      client: "Real Estate",
+      category: "Real Estate",
+      duration: "01:15",
+      year: "2025",
+      role: "Videographer · Edit · Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/bl1-15.jpg",
+      videoUrl: "assets/videos/bl1-15.mp4",
+      summary:
+        "Refined residential lifestyle walkthrough capturing living comfort, design details, and warm ambient light."
+    },
+    {
+      id: "bl1-17",
+      title: "Chnerm Prestige Exterior Film",
+      client: "Real Estate",
+      category: "Real Estate",
+      duration: "01:15",
+      year: "2025",
+      role: "Camera · Edit · Color Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/bl1-17.jpg",
+      videoUrl: "assets/videos/bl1-17.mp4",
+      summary:
+        "Exterior architecture and garden courtyard feature filmed in clean daylight with balanced contrast."
     },
 
     // --- EVENT ---
@@ -342,6 +494,52 @@ window.PORTFOLIO_DATA = {
         "Festive Khmer New Year celebration coverage highlighting traditional activities, games, and joyful group moments."
     },
 
+    {
+      id: "bl1-05",
+      title: "Orienda Launch Event",
+      client: "Real Estate Event",
+      category: "Event",
+      duration: "01:05",
+      year: "2025",
+      role: "Event Editor · Music Sync · Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "4K UHD · Event Recap",
+      thumbnail: "assets/images/thumbs/bl1-05.jpg",
+      videoUrl: "assets/videos/bl1-05.mp4",
+      summary:
+        "High-energy partnership and sales launch event recap featuring guest interactions and celebration moments."
+    },
+    {
+      id: "bl1-06",
+      title: "Grand Ribbon-Cutting Event",
+      client: "Launch Event",
+      category: "Event",
+      duration: "01:15",
+      year: "2025",
+      role: "Multi-Cam Editor · Audio · Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/bl1-06.jpg",
+      videoUrl: "assets/videos/bl1-06.mp4",
+      summary:
+        "Full grand opening ceremony recap covering the ribbon cutting, executive addresses, and venue walkthroughs."
+    },
+    {
+      id: "bl1-07",
+      title: "Property Exhibition Event",
+      client: "Brand Exhibition",
+      category: "Event",
+      duration: "01:15",
+      year: "2025",
+      role: "Videographer · Editor · Color",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Event Recap",
+      thumbnail: "assets/images/thumbs/bl1-07.jpg",
+      videoUrl: "assets/videos/bl1-07.mp4",
+      summary:
+        "Exhibition floor highlight capturing guest consultations, booth presentations, and lively event atmosphere."
+    },
+
     // --- DOCUMENTARY ---
     {
       id: "long-kampong-som",
@@ -464,6 +662,52 @@ window.PORTFOLIO_DATA = {
         "Q&A style documentary episode answering parent questions with crisp sound and supportive campus footage."
     },
 
+    {
+      id: "bl1-03",
+      title: "Chnerm Homeowner Interview",
+      client: "Real Estate Story",
+      category: "Documentary",
+      duration: "01:15",
+      year: "2025",
+      role: "Interview Edit · Audio Mix · Grade",
+      tools: "Premiere Pro · Audition",
+      deliverable: "4K UHD · Preview Cut",
+      thumbnail: "assets/images/thumbs/bl1-03.jpg",
+      videoUrl: "assets/videos/bl1-03.mp4",
+      summary:
+        "Warm sit-down family testimonial edited inside their home with clean dialogue and smooth lifestyle B-roll."
+    },
+    {
+      id: "bl1-09",
+      title: "Kethya Homeowner Interview",
+      client: "Real Estate Story",
+      category: "Documentary",
+      duration: "01:08",
+      year: "2025",
+      role: "Story Cut · Audio · Color Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "4K UHD · Interview Recap",
+      thumbnail: "assets/images/thumbs/bl1-09.jpg",
+      videoUrl: "assets/videos/bl1-09.mp4",
+      summary:
+        "Candid outdoor homeowner interview capturing genuine reflections framed by garden foliage and warm sunlight."
+    },
+    {
+      id: "bl1-16",
+      title: "Villa Kethya Owner Story",
+      client: "Real Estate Story",
+      category: "Documentary",
+      duration: "01:15",
+      year: "2025",
+      role: "Documentary Edit · Titles · Audio",
+      tools: "Premiere Pro · Audition",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/bl1-16.jpg",
+      videoUrl: "assets/videos/bl1-16.mp4",
+      summary:
+        "In-depth homeowner perspective documentary blending personal storytelling with residential living visuals."
+    },
+
     // --- CORPORATE ---
     {
       id: "long-mou-signing",
@@ -509,6 +753,22 @@ window.PORTFOLIO_DATA = {
       videoUrl: "assets/videos/cv1-24.mp4",
       summary:
         "On-location leadership partnership edit capturing formal handshakes, campus walkthroughs, and press moments."
+    },
+
+    {
+      id: "bl1-12",
+      title: "Awards Night Recap",
+      client: "Corporate Gala",
+      category: "Corporate",
+      duration: "01:15",
+      year: "2025",
+      role: "Event Editor · Motion Titles · Grade",
+      tools: "Premiere Pro · After Effects",
+      deliverable: "4K UHD · Gala Recap",
+      thumbnail: "assets/images/thumbs/bl1-12.jpg",
+      videoUrl: "assets/videos/bl1-12.mp4",
+      summary:
+        "Prestige awards gala highlight capturing red-carpet moments, stage recognition, and winning team celebrations."
     },
 
     // --- PROMOTION ---
