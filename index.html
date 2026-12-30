@@ -17,7 +17,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
 <body>
   <!-- Subtle cinematic grain overlay -->
@@ -175,6 +175,15 @@
         </div>
 
         <div class="photo-grid" id="photo-grid"></div>
+
+        <div class="section-more-wrap" id="photo-more-wrap" hidden>
+          <button type="button" class="btn btn-ghost btn-lg photo-more-btn" id="photo-toggle-btn" aria-expanded="false" aria-controls="photo-grid">
+            <span id="photo-toggle-label">Show More</span>
+            <svg class="more-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -380,7 +389,7 @@
   <!-- Subtle Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data/portfolio.js?v=10"></script>
-  <script src="js/app.js?v=10"></script>
+  <script src="data/portfolio.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>

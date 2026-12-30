@@ -12,9 +12,11 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   // State
+  const PHOTO_INITIAL_COUNT = 3;
   let activeVideoCat = "All";
   let activeReelCat = "All";
   let activePhotoCat = "All";
+  let photosExpanded = false;
   let filteredPhotos = [...data.photos];
   let currentPhotoIdx = 0;
   let activeGradeIdx = 0;
@@ -324,8 +326,20 @@
     const categories = ["All", ...new Set(data.photos.map((p) => p.category))];
     renderFilterButtons("#photo-filters", categories, activePhotoCat, (cat) => {
       activePhotoCat = cat;
+      photosExpanded = false;
       renderPhotos();
     });
+
+    const toggleBtn = $("#photo-toggle-btn");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        photosExpanded = !photosExpanded;
+        renderPhotos();
+        if (!photosExpanded) {
+          $("#photos")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
     renderPhotos();
 
     // Lightbox controls
@@ -359,8 +373,12 @@
         ? [...data.photos]
         : data.photos.filter((p) => p.category === activePhotoCat);
 
+    const visiblePhotos = photosExpanded
+      ? filteredPhotos
+      : filteredPhotos.slice(0, PHOTO_INITIAL_COUNT);
+
     const grid = $("#photo-grid");
-    grid.innerHTML = filteredPhotos
+    grid.innerHTML = visiblePhotos
       .map(
         (photo, idx) => `
         <figure class="photo-card ${photo.aspect === "landscape" ? "is-landscape" : ""}" tabindex="0" data-photo-idx="${idx}" role="button" aria-label="View photograph ${escapeAttr(photo.title)}">
@@ -373,6 +391,23 @@
         </figure>`
       )
       .join("");
+
+    // Show / Hide button below grid
+    const moreWrap = $("#photo-more-wrap");
+    const toggleBtn = $("#photo-toggle-btn");
+    const toggleLabel = $("#photo-toggle-label");
+    if (moreWrap && toggleBtn && toggleLabel) {
+      const hiddenCount = filteredPhotos.length - PHOTO_INITIAL_COUNT;
+      if (hiddenCount > 0) {
+        moreWrap.hidden = false;
+        toggleBtn.setAttribute("aria-expanded", String(photosExpanded));
+        toggleLabel.textContent = photosExpanded
+          ? "Show Less"
+          : `Show More Photos (+${hiddenCount})`;
+      } else {
+        moreWrap.hidden = true;
+      }
+    }
 
     $$(".photo-card", grid).forEach((card) => {
       const open = () => openLightbox(Number(card.dataset.photoIdx));

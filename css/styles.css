@@ -881,6 +881,41 @@ button {
   color: var(--text-secondary);
 }
 
+.section-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 34px;
+}
+
+.section-more-wrap[hidden] {
+  display: none;
+}
+
+.photo-more-btn {
+  min-width: 240px;
+  padding: 15px 32px;
+  font-size: 0.96rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--accent-border);
+  color: var(--text-primary);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+.photo-more-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+  box-shadow: 0 12px 32px rgba(229, 169, 82, 0.18);
+}
+
+.more-chevron {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.photo-more-btn[aria-expanded="true"] .more-chevron {
+  transform: rotate(180deg);
+}
+
 /* ==========================================================================
    4. COLOR GRADING — INTERACTIVE BEFORE / AFTER SLIDER
    ========================================================================== */
