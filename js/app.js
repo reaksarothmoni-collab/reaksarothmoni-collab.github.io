@@ -44,11 +44,11 @@
       $("#status-dot").classList.add("is-limited");
     }
 
-    // Highlight last two words of hero headline in italic editorial serif
+    // Highlight last word of hero headline in italic editorial serif
     const words = profile.heroHeadline.trim().split(/\s+/);
-    if (words.length > 2) {
-      const lead = words.slice(0, -2).join(" ");
-      const accent = words.slice(-2).join(" ");
+    if (words.length > 1) {
+      const lead = words.slice(0, -1).join(" ");
+      const accent = words.slice(-1).join(" ");
       $("#hero-headline").innerHTML = `${escapeHtml(lead)} <em>${escapeHtml(accent)}</em>`;
     } else {
       $("#hero-headline").textContent = profile.heroHeadline;
