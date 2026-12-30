@@ -18,7 +18,7 @@
   />
 
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
-  <link rel="stylesheet" href="css/styles.css?v=17" />
+  <link rel="stylesheet" href="css/styles.css?v=18" />
 </head>
 <body>
   <!-- Subtle cinematic grain overlay -->
@@ -207,7 +207,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 4. COLOR GRADING — INTERACTIVE BEFORE / AFTER                       -->
+    <!-- 4. COLOR GRADING — COLORIST TAB SHOWCASE                            -->
     <!-- =================================================================== -->
     <section class="section section-tinted" id="color" aria-labelledby="color-heading">
       <div class="container">
@@ -216,58 +216,133 @@
             <span class="section-index">04 / COLOR</span>
             <h2 class="section-title" id="color-heading">Color Grading Showcase</h2>
             <p class="section-desc">
-              Drag the divider left or right to compare flat camera LOG footage against the final DaVinci Resolve grade.
+              Drag the wipe inside the viewer to compare flat LOG footage against the final grade — the live scope updates in real time.
             </p>
-          </div>
-          <div class="grade-quick-controls" aria-label="Quick wipe positions">
-            <button type="button" class="wipe-preset-btn" data-wipe="15">Show Graded</button>
-            <button type="button" class="wipe-preset-btn is-active" data-wipe="50">50 / 50 Split</button>
-            <button type="button" class="wipe-preset-btn" data-wipe="85">Show LOG</button>
           </div>
         </div>
 
-        <div class="grade-showcase">
-          <!-- Interactive Before / After Frame -->
-          <div class="compare-stage" id="compare-stage" tabindex="0" role="slider" aria-label="Before and after color grade comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-            <img id="compare-after-img" class="compare-img compare-after" src="" alt="Graded after image" draggable="false" />
-            <div class="compare-before-wrap" id="compare-before-wrap">
-              <img id="compare-before-img" class="compare-img compare-before" src="" alt="Flat LOG before image" draggable="false" />
+        <!-- DaVinci Resolve-inspired Colorist Console -->
+        <div class="colorist-shell">
+          <!-- Console Top Toolbar -->
+          <div class="colorist-topbar">
+            <div class="colorist-topbar-left">
+              <div class="colorist-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="colorist-tab-badge">COLOR</span>
+              <span class="colorist-clip-name" id="grade-title"></span>
             </div>
 
-            <span class="compare-badge compare-badge-before" id="compare-before-label">BEFORE · LOG</span>
-            <span class="compare-badge compare-badge-after" id="compare-after-label">AFTER · GRADED</span>
-
-            <div class="compare-divider" id="compare-divider" aria-hidden="true">
-              <div class="compare-handle">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/>
-                </svg>
+            <div class="colorist-topbar-right">
+              <span class="colorist-wipe-readout" id="wipe-readout">WIPE 50%</span>
+              <div class="grade-quick-controls" aria-label="Quick wipe positions">
+                <button type="button" class="wipe-preset-btn" data-wipe="85">LOG</button>
+                <button type="button" class="wipe-preset-btn is-active" data-wipe="50">50 / 50</button>
+                <button type="button" class="wipe-preset-btn" data-wipe="15">GRADED</button>
               </div>
             </div>
           </div>
 
-          <!-- Technical Specs & Grade Switcher -->
-          <div class="grade-details-panel">
-            <div class="grade-info">
-              <h3 id="grade-title"></h3>
+          <!-- Central Viewer Stage -->
+          <div class="colorist-viewer-wrap">
+            <div class="compare-stage" id="compare-stage" tabindex="0" role="slider" aria-label="Before and after color grade comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <img id="compare-after-img" class="compare-img compare-after" src="" alt="Graded after image" draggable="false" />
+              <div class="compare-before-wrap" id="compare-before-wrap">
+                <img id="compare-before-img" class="compare-img compare-before" src="" alt="Flat LOG before image" draggable="false" />
+              </div>
+
+              <span class="compare-badge compare-badge-before" id="compare-before-label">BEFORE · LOG</span>
+              <span class="compare-badge compare-badge-after" id="compare-after-label">AFTER · GRADED</span>
+
+              <div class="compare-divider" id="compare-divider" aria-hidden="true">
+                <div class="compare-handle">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clip Gallery Strip (Thumbnail Switcher) -->
+          <div class="colorist-clips-bar">
+            <span class="console-label">CLIPS</span>
+            <div class="grade-selector" id="grade-selector" role="tablist" aria-label="Select color grading sample"></div>
+          </div>
+
+          <!-- Bottom Grading Deck: Color Wheels · Node Pipeline · Live Scope -->
+          <div class="colorist-deck">
+            <!-- Panel 1: 3-Way Color Wheels -->
+            <div class="console-module">
+              <div class="console-module-head">
+                <span class="console-label">PRIMARIES · COLOR WHEELS</span>
+                <span class="console-sub">YRGB</span>
+              </div>
+              <div class="wheels-row">
+                <div class="wheel-unit">
+                  <div class="color-wheel" id="wheel-lift"><span class="wheel-puck"></span></div>
+                  <span class="wheel-name">LIFT</span>
+                  <span class="wheel-val" id="wheel-lift-val">-0.02</span>
+                </div>
+                <div class="wheel-unit">
+                  <div class="color-wheel" id="wheel-gamma"><span class="wheel-puck"></span></div>
+                  <span class="wheel-name">GAMMA</span>
+                  <span class="wheel-val" id="wheel-gamma-val">+0.01</span>
+                </div>
+                <div class="wheel-unit">
+                  <div class="color-wheel" id="wheel-gain"><span class="wheel-puck"></span></div>
+                  <span class="wheel-name">GAIN</span>
+                  <span class="wheel-val" id="wheel-gain-val">+0.03</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Node Pipeline & Specs -->
+            <div class="console-module">
+              <div class="console-module-head">
+                <span class="console-label">NODE GRAPH</span>
+                <span class="console-sub" id="grade-software"></span>
+              </div>
+              <div class="node-chain" aria-label="Color grading node pipeline">
+                <div class="node-box"><span>01</span>C-Log 3</div>
+                <span class="node-arrow">&rarr;</span>
+                <div class="node-box is-active"><span>02</span>CST</div>
+                <span class="node-arrow">&rarr;</span>
+                <div class="node-box is-active"><span>03</span>Balance</div>
+                <span class="node-arrow">&rarr;</span>
+                <div class="node-box is-active"><span>04</span>Look</div>
+                <span class="node-arrow">&rarr;</span>
+                <div class="node-box is-out">709</div>
+              </div>
               <p id="grade-notes" class="grade-notes"></p>
               <dl class="grade-specs">
                 <div>
-                  <dt>Source Profile</dt>
+                  <dt>Source</dt>
                   <dd id="grade-camera"></dd>
                 </div>
                 <div>
-                  <dt>Color Pipeline</dt>
+                  <dt>Output Look</dt>
                   <dd id="grade-look"></dd>
-                </div>
-                <div>
-                  <dt>Software</dt>
-                  <dd id="grade-software"></dd>
                 </div>
               </dl>
             </div>
 
-            <div class="grade-selector" id="grade-selector" role="tablist" aria-label="Select color grading sample"></div>
+            <!-- Panel 3: Live Scopes (RGB Parade / Luma Waveform) -->
+            <div class="console-module console-scope-module">
+              <div class="console-module-head">
+                <span class="console-label">SCOPES</span>
+                <div class="scope-tabs" role="tablist" aria-label="Scope display mode">
+                  <button type="button" class="scope-tab is-active" data-scope="parade" aria-selected="true">Parade</button>
+                  <button type="button" class="scope-tab" data-scope="waveform" aria-selected="false">Waveform</button>
+                </div>
+              </div>
+              <div class="scope-screen">
+                <canvas id="color-scope-canvas" width="320" height="160" aria-label="Live color scope"></canvas>
+                <span class="scope-ire scope-ire-top">1023</span>
+                <span class="scope-ire scope-ire-mid">512</span>
+                <span class="scope-ire scope-ire-bot">0</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -408,7 +483,7 @@
   <!-- Subtle Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data/portfolio.js?v=17"></script>
-  <script src="js/app.js?v=17"></script>
+  <script src="data/portfolio.js?v=18"></script>
+  <script src="js/app.js?v=18"></script>
 </body>
 </html>

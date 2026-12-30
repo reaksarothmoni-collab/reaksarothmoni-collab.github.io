@@ -475,8 +475,17 @@
   }
 
   /* ========================================================================
-     5. COLOR GRADING — INTERACTIVE BEFORE / AFTER COMPARISON
+     5. COLOR GRADING — COLORIST TAB WITH LIVE SCOPES & TRACKBALL WHEELS
      ======================================================================== */
+  let activeScopeMode = "parade";
+  let scopeBeforePixels = null;
+  let scopeAfterPixels = null;
+  const scopeOffscreen = document.createElement("canvas");
+  scopeOffscreen.width = 160;
+  scopeOffscreen.height = 90;
+  const scopeOffCtx = scopeOffscreen.getContext("2d", { willReadFrequently: true });
+  let scopeRafId = null;
+
   function initColorGrading() {
     const selector = $("#grade-selector");
     selector.innerHTML = data.colorGrades
@@ -485,8 +494,9 @@
         <button type="button" class="grade-tab ${idx === 0 ? "is-active" : ""}" data-grade-idx="${idx}" role="tab" aria-selected="${idx === 0}">
           <img src="${escapeAttr(grade.afterImage)}" alt="" />
           <div>
+            <span class="grade-tab-idx">${String(idx + 1).padStart(2, "0")}</span>
             <span class="grade-tab-title">${escapeHtml(grade.title)}</span>
-            <span class="grade-tab-meta">${escapeHtml(grade.cameraProfile)}</span>
+            <span class="grade-tab-meta">C-Log 3 &rarr; Rec.709</span>
           </div>
         </button>`
       )
@@ -510,6 +520,23 @@
         setWipePosition(Number(btn.dataset.wipe));
       });
     });
+
+    // Scope mode toggle (Parade / Waveform)
+    $$(".scope-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeScopeMode = btn.dataset.scope;
+        $$(".scope-tab").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        scheduleScopeDraw();
+      });
+    });
+
+    // Refresh live scope whenever before/after images load
+    $("#compare-before-img").addEventListener("load", sampleScopeImages);
+    $("#compare-after-img").addEventListener("load", sampleScopeImages);
 
     // Pointer drag & keyboard support on comparison stage
     const stage = $("#compare-stage");
@@ -558,6 +585,9 @@
     const grade = data.colorGrades[activeGradeIdx];
     if (!grade) return;
 
+    scopeBeforePixels = null;
+    scopeAfterPixels = null;
+
     $("#compare-before-img").src = grade.beforeImage;
     $("#compare-after-img").src = grade.afterImage;
     $("#compare-before-label").textContent = grade.beforeLabel;
@@ -567,6 +597,116 @@
     $("#grade-camera").textContent = grade.cameraProfile;
     $("#grade-look").textContent = grade.lookProfile;
     $("#grade-software").textContent = grade.software;
+
+    // Position color wheel pucks subtly per clip
+    const wheelPresets = [
+      { lift: ["-2px", "3px", "-0.02"], gamma: ["1px", "-1px", "+0.01"], gain: ["-2px", "1px", "+0.02"] },
+      { lift: ["-2px", "2px", "-0.02"], gamma: ["4px", "-2px", "+0.02"], gain: ["3px", "-2px", "+0.02"] },
+      { lift: ["-2px", "2px", "-0.01"], gamma: ["3px", "-1px", "+0.02"], gain: ["2px", "-1px", "+0.03"] }
+    ];
+    const preset = wheelPresets[activeGradeIdx % wheelPresets.length];
+    ["lift", "gamma", "gain"].forEach((w) => {
+      const puck = $(`#wheel-${w} .wheel-puck`);
+      const val = $(`#wheel-${w}-val`);
+      if (puck) puck.style.transform = `translate(calc(-50% + ${preset[w][0]}), calc(-50% + ${preset[w][1]}))`;
+      if (val) val.textContent = preset[w][2];
+    });
+  }
+
+  function sampleScopeImages() {
+    const bImg = $("#compare-before-img");
+    const aImg = $("#compare-after-img");
+    try {
+      if (bImg.complete && bImg.naturalWidth > 0) {
+        scopeOffCtx.drawImage(bImg, 0, 0, scopeOffscreen.width, scopeOffscreen.height);
+        scopeBeforePixels = scopeOffCtx.getImageData(0, 0, scopeOffscreen.width, scopeOffscreen.height).data;
+      }
+      if (aImg.complete && aImg.naturalWidth > 0) {
+        scopeOffCtx.drawImage(aImg, 0, 0, scopeOffscreen.width, scopeOffscreen.height);
+        scopeAfterPixels = scopeOffCtx.getImageData(0, 0, scopeOffscreen.width, scopeOffscreen.height).data;
+      }
+    } catch {
+      // Skip cleanly if image canvas reading is blocked
+    }
+    scheduleScopeDraw();
+  }
+
+  function scheduleScopeDraw() {
+    if (scopeRafId) cancelAnimationFrame(scopeRafId);
+    scopeRafId = requestAnimationFrame(drawColorScope);
+  }
+
+  function drawColorScope() {
+    const canvas = $("#color-scope-canvas");
+    if (!canvas || (!scopeBeforePixels && !scopeAfterPixels)) return;
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width;
+    const H = canvas.height;
+    const sw = scopeOffscreen.width;
+    const sh = scopeOffscreen.height;
+    const splitCol = Math.round((wipePercent / 100) * sw);
+
+    ctx.fillStyle = "#07080b";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle Resolve graticule lines
+    ctx.strokeStyle = "rgba(120, 200, 140, 0.14)";
+    ctx.lineWidth = 1;
+    [0.2, 0.4, 0.5, 0.6, 0.8].forEach((f) => {
+      const y = Math.round(H * f) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    });
+
+    const bPix = scopeBeforePixels || scopeAfterPixels;
+    const aPix = scopeAfterPixels || scopeBeforePixels;
+
+    if (activeScopeMode === "waveform") {
+      // Luma Waveform (composite reflecting live wipe split!)
+      ctx.fillStyle = "rgba(115, 225, 165, 0.34)";
+      for (let x = 0; x < sw; x++) {
+        const src = x < splitCol ? bPix : aPix;
+        const dx = Math.floor((x / sw) * W);
+        for (let y = 0; y < sh; y += 2) {
+          const idx = (y * sw + x) * 4;
+          const luma = 0.299 * src[idx] + 0.587 * src[idx + 1] + 0.114 * src[idx + 2];
+          const py = Math.floor(H - 6 - (luma / 255) * (H - 12));
+          ctx.fillRect(dx, py, 2, 1.5);
+        }
+      }
+    } else {
+      // RGB Parade (3 side-by-side channels)
+      const chW = W / 3;
+      const colors = [
+        "rgba(255, 86, 86, 0.34)",
+        "rgba(96, 225, 128, 0.34)",
+        "rgba(92, 165, 255, 0.38)"
+      ];
+      for (let ch = 0; ch < 3; ch++) {
+        ctx.fillStyle = colors[ch];
+        const offsetX = ch * chW;
+        for (let x = 0; x < sw; x++) {
+          const src = x < splitCol ? bPix : aPix;
+          const dx = Math.floor(offsetX + (x / sw) * (chW - 4) + 2);
+          for (let y = 0; y < sh; y += 2) {
+            const idx = (y * sw + x) * 4;
+            const val = src[idx + ch];
+            const py = Math.floor(H - 6 - (val / 255) * (H - 12));
+            ctx.fillRect(dx, py, 1.5, 1.5);
+          }
+        }
+      }
+      // Channel divider lines
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+      [chW, chW * 2].forEach((cx) => {
+        ctx.beginPath();
+        ctx.moveTo(Math.round(cx) + 0.5, 0);
+        ctx.lineTo(Math.round(cx) + 0.5, H);
+        ctx.stroke();
+      });
+    }
   }
 
   function setWipePosition(pct) {
@@ -576,10 +716,15 @@
     $("#compare-divider").style.left = `${pct}%`;
     $("#compare-stage").setAttribute("aria-valuenow", String(Math.round(pct)));
 
+    const readout = $("#wipe-readout");
+    if (readout) readout.textContent = `WIPE ${Math.round(pct)}%`;
+
     $$(".wipe-preset-btn").forEach((btn) => {
       const target = Number(btn.dataset.wipe);
       btn.classList.toggle("is-active", Math.abs(target - pct) < 4);
     });
+
+    scheduleScopeDraw();
   }
 
   /* ========================================================================
