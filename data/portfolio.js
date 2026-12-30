@@ -465,7 +465,7 @@ window.PORTFOLIO_DATA = {
     headline: "From raw camera cards to finished commercial stories.",
     bio: [
       "I am a Video Editor, Colorist, and Photographer experienced across commercial TVCs, real estate campaigns, corporate events, live concerts, and educational brand storytelling.",
-      "Working across Canon EOS R6 Mark II, Canon 5D Mark IV, and Sony A7 IV pipelines — including Canon C-Log 3 color grading — I deliver clean, fast-turnaround edits in both 16:9 widescreen and 9:16 vertical social formats."
+      "Working across professional camera pipelines — including full color grading — I deliver clean, fast-turnaround edits in both 16:9 widescreen and 9:16 vertical social formats."
     ],
     tools: [
       "Adobe Premiere Pro",
@@ -473,7 +473,7 @@ window.PORTFOLIO_DATA = {
       "After Effects",
       "Adobe Lightroom",
       "Adobe Photoshop",
-      "Canon C-Log 3 Grading"
+      "Color Grading"
     ],
     services: [
       {
@@ -486,11 +486,11 @@ window.PORTFOLIO_DATA = {
       },
       {
         title: "Photography & Retouching",
-        desc: "Live concerts, corporate events, commercial studio campaigns, and outdoor lifestyle coverage on Canon & Sony systems."
+        desc: "Live concerts, corporate events, commercial studio campaigns, and outdoor lifestyle photography."
       },
       {
-        title: "C-Log 3 Color Grading",
-        desc: "Log-to-Rec.709 color management, shot matching, and custom commercial or filmic looks in DaVinci Resolve."
+        title: "Color Grading",
+        desc: "Color management, shot matching, and custom commercial or filmic looks in DaVinci Resolve."
       }
     ],
     workflow: [
@@ -507,7 +507,7 @@ window.PORTFOLIO_DATA = {
       {
         step: "03",
         title: "Color Grade & Final Master",
-        desc: "C-Log 3 color grading, audio polish, and platform-ready exports for web, broadcast, and social."
+        desc: "Color grading, audio polish, and platform-ready exports for web, broadcast, and social."
       }
     ]
   }
