@@ -575,9 +575,11 @@ window.PORTFOLIO_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 2. SHORT-FORM REELS (9:16 Vertical — from BL 1)
+  // 2. SHORT-FORM REELS (9:16 Vertical — All vertical videos from BL 1)
+  // Categories: Real Estate, Infrastructure, Event, Motion & Review
   // --------------------------------------------------------------------------
   reels: [
+    // --- REAL ESTATE ---
     {
       id: "reel-twin-villa",
       title: "Twin Villa Showcase",
@@ -620,6 +622,66 @@ window.PORTFOLIO_DATA = {
       summary:
         "Clean mobile-first walkthrough highlighting key architectural details and living spaces for social buyers."
     },
+
+    // --- INFRASTRUCTURE ---
+    {
+      id: "reel-drainage-1",
+      title: "Drainage System Update",
+      client: "Site Engineering",
+      category: "Infrastructure",
+      duration: "01:05",
+      metric: "9:16 Update",
+      role: "Site Camera · Edit · Color Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      thumbnail: "assets/images/thumbs/reel-drainage-1.jpg",
+      videoUrl: "assets/reels/reel-drainage-1.mp4",
+      summary:
+        "Vertical progress reel documenting drainage system engineering, trenching, and underground build quality."
+    },
+    {
+      id: "reel-drainage-2",
+      title: "Drainage System Overview",
+      client: "Site Engineering",
+      category: "Infrastructure",
+      duration: "01:01",
+      metric: "9:16 Reel",
+      role: "Editor · Graphics · Sound",
+      tools: "Premiere Pro · After Effects",
+      thumbnail: "assets/images/thumbs/reel-drainage-2.jpg",
+      videoUrl: "assets/reels/reel-drainage-2.mp4",
+      summary:
+        "Clear vertical explainer showing drainage pipeline installation and development reliability for buyers."
+    },
+    {
+      id: "reel-electric",
+      title: "Electrical System Update",
+      client: "Site Engineering",
+      category: "Infrastructure",
+      duration: "01:10",
+      metric: "9:16 Update",
+      role: "Edit · Callouts · Color Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      thumbnail: "assets/images/thumbs/reel-electric.jpg",
+      videoUrl: "assets/reels/reel-electric.mp4",
+      summary:
+        "Structured vertical site update highlighting underground electrical conduits and utility infrastructure standards."
+    },
+    {
+      id: "reel-water-system",
+      title: "Water System Progress",
+      client: "Site Engineering",
+      category: "Infrastructure",
+      duration: "01:10",
+      metric: "9:16 Update",
+      role: "Videographer · Editor · Sound",
+      tools: "Premiere Pro · DaVinci Resolve",
+      thumbnail: "assets/images/thumbs/reel-water-system.jpg",
+      videoUrl: "assets/reels/reel-water-system.mp4",
+      summary:
+        "Comprehensive vertical update showcasing water supply installation and utility testing across the development."
+    },
+
+    // --- EVENT ---
     {
       id: "reel-event-promo",
       title: "Live Event Shoutout",
@@ -648,11 +710,13 @@ window.PORTFOLIO_DATA = {
       summary:
         "Snappy 17-second vertical countdown teaser engineered for Instagram Reels, TikTok, and Stories."
     },
+
+    // --- MOTION & REVIEW ---
     {
       id: "reel-motion-area",
       title: "Potential Area Motion Map",
       client: "Real Estate Info",
-      category: "Motion",
+      category: "Motion & Review",
       duration: "01:05",
       metric: "Motion GFX",
       role: "2D/3D Map Animation · Edit",
@@ -661,6 +725,20 @@ window.PORTFOLIO_DATA = {
       videoUrl: "assets/reels/reel-motion-area.mp4",
       summary:
         "Animated location-potential explainer combining aerial footage with clean map graphics and callouts."
+    },
+    {
+      id: "reel-project-aek",
+      title: "Project Aek Review",
+      client: "Property Review",
+      category: "Motion & Review",
+      duration: "01:09",
+      metric: "9:16 Review",
+      role: "Presenter Edit · Sound · Color Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      thumbnail: "assets/images/thumbs/reel-project-aek.jpg",
+      videoUrl: "assets/reels/reel-project-aek.mp4",
+      summary:
+        "Engaging vertical property review pairing on-camera walkthrough commentary with crisp visual cutaways."
     }
   ],
 
