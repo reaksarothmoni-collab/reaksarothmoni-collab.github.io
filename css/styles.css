@@ -822,7 +822,7 @@ button {
 }
 
 .photo-card.is-landscape {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   align-self: stretch;
 }
 

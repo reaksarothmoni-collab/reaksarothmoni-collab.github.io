@@ -470,12 +470,13 @@
     $$("[data-close-modal]").forEach((el) => el.addEventListener("click", closeVideoModal));
   }
 
-  function buildEmbedMarkup(url) {
+  function buildEmbedMarkup(url, poster) {
     const clean = (url || "").trim();
 
     // Direct local or remote video file (.mp4 / .webm / .mov)
     if (/\.(mp4|webm|mov)(\?.*)?$/i.test(clean)) {
-      return `<video src="${escapeAttr(clean)}" controls autoplay playsinline></video>`;
+      const posterAttr = poster ? ` poster="${escapeAttr(poster)}"` : "";
+      return `<video src="${escapeAttr(clean)}"${posterAttr} controls autoplay playsinline preload="metadata"></video>`;
     }
 
     // YouTube (standard watch, youtu.be, or youtube.com/shorts/)
@@ -508,7 +509,7 @@
     const dialog = $("#video-modal-dialog");
     dialog.classList.toggle("is-vertical", Boolean(isVertical));
 
-    $("#video-stage").innerHTML = buildEmbedMarkup(item.videoUrl);
+    $("#video-stage").innerHTML = buildEmbedMarkup(item.videoUrl, item.thumbnail);
     $("#video-modal-category").textContent = item.client
       ? `${item.category} · ${item.client}`
       : item.category;

@@ -2,290 +2,459 @@
  * ============================================================================
  * PORTFOLIO CONFIGURATION — EDIT EVERYTHING HERE
  * ============================================================================
- * Update your name, bio, links, videos, reels, photos, and color grades below.
- * No coding knowledge required — just replace the text, image paths, and URLs.
- *
- * TIP FOR FREE VIDEO HOSTING:
- * Upload your videos to YouTube (Public or Unlisted) or Vimeo, then paste the
- * normal share link into `videoUrl` below. The site automatically turns it into
- * a clean embedded theater player — keeping your website 100% free & blazing fast!
+ * Update your name, bio, email, social links, videos, reels, photos, and
+ * color grades anytime. Push to GitHub to update your live site automatically.
  * ============================================================================
  */
 
 window.PORTFOLIO_DATA = {
   profile: {
-    brandMark: "ALEX RIVERA",          // Shown in top-left navbar
-    fullName: "Alex Rivera",           // Your full name
+    brandMark: "REAKSA",
+    fullName: "Reaksa",
     role: "Video Editor & Photographer",
-    location: "Los Angeles · Remote Worldwide",
+    location: "Phnom Penh, Cambodia · Available Worldwide",
     availability: "Open to Full-Time & Freelance",
-    availableNow: true,                // Set false to change status dot to amber
+    availableNow: true,
     heroEyebrow: "VIDEO EDITOR · COLORIST · PHOTOGRAPHER",
     heroHeadline: "Crafting frames that hold attention.",
     heroSubheadline:
-      "Commercial video editing, high-retention short-form reels, editorial photography, and filmic DaVinci Resolve color grading — built to make brands and stories unforgettable.",
+      "Commercial video editing, vertical real estate & event reels, editorial photography, and Canon C-Log 3 color grading — crafted to tell clear, memorable visual stories.",
     heroImage: "assets/images/hero-cinema.jpg",
-    email: "hello@alexrivera.studio",
+    email: "reaksarothmoni@gmail.com",
     socials: [
-      { label: "YouTube", url: "https://youtube.com", handle: "@alexriverafilm" },
-      { label: "Instagram", url: "https://instagram.com", handle: "@alexrivera.visuals" },
-      { label: "TikTok", url: "https://tiktok.com", handle: "@alexriveracuts" },
-      { label: "Behance", url: "https://behance.net", handle: "alexrivera" }
+      { label: "YouTube", url: "https://youtube.com", handle: "YouTube" },
+      { label: "Instagram", url: "https://instagram.com", handle: "Instagram" },
+      { label: "TikTok", url: "https://tiktok.com", handle: "TikTok" },
+      { label: "Facebook", url: "https://facebook.com", handle: "Facebook" }
     ],
     stats: [
-      { value: "120+", label: "Projects Delivered" },
-      { value: "18M+", label: "Organic Views" },
-      { value: "48h", label: "Avg. First Cut" },
-      { value: "4K / RAW", label: "Delivery Pipeline" }
+      { value: "70+", label: "Videos Delivered" },
+      { value: "4K / C-Log3", label: "Color Pipeline" },
+      { value: "16:9 & 9:16", label: "Multi-Format Cuts" },
+      { value: "Canon & Sony", label: "Camera Systems" }
     ]
   },
 
   // Main Showreel opened by the "Watch Showreel" button in the hero
   showreel: {
-    title: "2026 Director's Edit & Visual Reel",
-    duration: "01:28",
-    year: "2026",
-    role: "Offline/Online Edit · Sound Design · Color Grade",
+    title: "Annual Highlight & Commercial Reel",
+    duration: "01:30",
+    year: "2025",
+    role: "Lead Video Editor · Color Grading · Sound Mix",
     tools: "Premiere Pro · DaVinci Resolve · After Effects",
-    thumbnail: "assets/images/hero-cinema.jpg",
-    // Replace with your own YouTube / Vimeo link or local .mp4 file
-    videoUrl: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+    thumbnail: "assets/images/thumbs/long-highlight.jpg",
+    videoUrl: "assets/videos/long-highlight.mp4",
     description:
-      "A 90-second montage spanning commercial automotive spots, live music visuals, documentary storytelling, and moody editorial photography."
+      "Curated highlight reel showcasing commercial spots, campus campaigns, live events, and storytelling edits."
   },
 
   // --------------------------------------------------------------------------
-  // 1. LONG-FORM VIDEO EDITING (16:9 Widescreen)
-  // Categories used for filter tabs: Commercial, YouTube, Music Video, Documentary
+  // 1. LONG-FORM VIDEO EDITING (16:9 Widescreen — from Confirm 1 & Confirm Video 1)
   // --------------------------------------------------------------------------
   videos: [
     {
-      id: "vid-1",
-      title: "Midnight Velocity — Spec Spot",
-      client: "Kuro Motors",
+      id: "long-bus-tvc",
+      title: "School Bus Commercial Spot",
+      client: "Campus Transport TVC",
       category: "Commercial",
-      duration: "01:45",
-      year: "2026",
-      role: "Lead Editor · Sound Design · Grade",
-      tools: "Premiere Pro · DaVinci Resolve",
-      deliverable: "4K DCI · 24fps · Stereo + Social Cutdowns",
-      thumbnail: "assets/images/video-commercial.jpg",
-      videoUrl: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-      summary:
-        "High-tempo automotive commercial cut with layered engine foley, speed-ramped night tracking shots, and a custom teal-amber wet asphalt grade."
-    },
-    {
-      id: "vid-2",
-      title: "Echoes in Gold — Official Live Session",
-      client: "Solstice Records",
-      category: "Music Video",
-      duration: "03:52",
-      year: "2026",
-      role: "Editor · Film Emulation Colorist",
-      tools: "DaVinci Resolve · After Effects",
-      deliverable: "4K UHD · 2.39:1 Anamorphic",
-      thumbnail: "assets/images/video-music.jpg",
-      videoUrl: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-      summary:
-        "Rhythm-driven multi-cam performance edit featuring subtle optical halation, 35mm grain emulation, and beat-locked lighting transitions."
-    },
-    {
-      id: "vid-3",
-      title: "Beyond the Ridge — Mini Documentary",
-      client: "Northbound Originals",
-      category: "Documentary",
-      duration: "11:24",
+      duration: "01:05",
       year: "2025",
-      role: "Story Editor · Audio Mix · Color",
+      role: "Lead Editor · Sound Design · Color Grade",
       tools: "Premiere Pro · DaVinci Resolve",
-      deliverable: "4K YouTube Master · Subtitled",
-      thumbnail: "assets/images/video-doc.jpg",
-      videoUrl: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      deliverable: "4K UHD Master · Web Streaming Cut",
+      thumbnail: "assets/images/thumbs/long-bus-tvc.jpg",
+      videoUrl: "assets/videos/long-bus-tvc.mp4",
       summary:
-        "Character-led expedition documentary assembled from 14 hours of Sony FX6 raw footage into a tight 11-minute narrative arc with custom ambient soundscapes."
+        "Commercial brand spot highlighting daily transport safety and comfort with clean rhythmic pacing and bright commercial grading."
     },
     {
-      id: "vid-4",
-      title: "Inside Neon Rain — Creator Breakdown",
-      client: "Framecraft YouTube",
-      category: "YouTube",
-      duration: "14:08",
+      id: "long-brand-tvc",
+      title: "Brand TVC Campaign",
+      client: "Commercial Production",
+      category: "Commercial",
+      duration: "01:46",
       year: "2025",
-      role: "Retention Editor · Motion Graphics",
+      role: "Offline & Online Edit · Color · Audio Mix",
       tools: "Premiere Pro · After Effects",
-      deliverable: "4K 16:9 · High-Retention Pacing",
-      thumbnail: "assets/images/grade-neon-after.jpg",
-      videoUrl: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      deliverable: "4K 16:9 Broadcast & Digital Master",
+      thumbnail: "assets/images/thumbs/long-brand-tvc.jpg",
+      videoUrl: "assets/videos/long-brand-tvc.mp4",
       summary:
-        "Long-form creator essay engineered for 64% average view duration using visual pattern interrupts, custom motion callouts, and clean chapter pacing."
+        "Full promotional television commercial built for clear storytelling, crisp motion titles, and polished broadcast audio."
+    },
+    {
+      id: "long-highlight",
+      title: "Annual Event Highlight Film",
+      client: "Featured Highlight",
+      category: "Event",
+      duration: "01:30",
+      year: "2025",
+      role: "Story Editor · Music Sync · Color Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "4K Highlight Reel (Preview Cut)",
+      thumbnail: "assets/images/thumbs/long-highlight.jpg",
+      videoUrl: "assets/videos/long-highlight.mp4",
+      summary:
+        "High-energy multi-camera event highlight reel weaving crowd energy, keynote moments, and dynamic transitions."
+    },
+    {
+      id: "long-waterpark",
+      title: "Water Park Trip Recap",
+      client: "Outdoor Event Coverage",
+      category: "Event",
+      duration: "01:01",
+      year: "2025",
+      role: "Camera · Fast-Cut Edit · Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "4K UHD · Fast-Paced Recap",
+      thumbnail: "assets/images/thumbs/long-waterpark.jpg",
+      videoUrl: "assets/videos/long-waterpark.mp4",
+      summary:
+        "Vibrant outdoor trip highlight filled with high-frame-rate action cuts, upbeat music sync, and punchy summer tones."
+    },
+    {
+      id: "long-kampong-som",
+      title: "Kampong Som Coastal Field Trip",
+      client: "Travel & Field Documentary",
+      category: "Documentary",
+      duration: "01:31",
+      year: "2025",
+      role: "Videographer · Editor · Colorist",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "4K UHD · Coastal Travel Film",
+      thumbnail: "assets/images/thumbs/long-kampong-som.jpg",
+      videoUrl: "assets/videos/long-kampong-som.mp4",
+      summary:
+        "Coastal expedition film capturing travel moments, group activities, and warm natural daylight across Kampong Som."
+    },
+    {
+      id: "long-graduation",
+      title: "Graduation Ceremony Film",
+      client: "Ceremony Coverage",
+      category: "Event",
+      duration: "01:30",
+      year: "2025",
+      role: "Multi-Cam Editor · Audio Mastering",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Highlight Preview",
+      thumbnail: "assets/images/thumbs/long-graduation.jpg",
+      videoUrl: "assets/videos/long-graduation.mp4",
+      summary:
+        "Emotional milestone coverage combining stage speeches, proud family reactions, and cinematic ceremony highlights."
+    },
+    {
+      id: "long-mou-signing",
+      title: "Official MOU Signing Ceremony",
+      client: "Corporate Partnership",
+      category: "Corporate",
+      duration: "01:08",
+      year: "2024",
+      role: "Event Editor · Clean Corporate Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "4K UHD · Official Recap",
+      thumbnail: "assets/images/thumbs/long-mou-signing.jpg",
+      videoUrl: "assets/videos/long-mou-signing.mp4",
+      summary:
+        "Formal executive ceremony edit designed for press, partner announcements, and institutional social channels."
+    },
+    {
+      id: "long-interview",
+      title: "Parent Testimonial Interview",
+      client: "Documentary Interview",
+      category: "Corporate",
+      duration: "01:30",
+      year: "2025",
+      role: "Story Cut · B-Roll Assembly · Audio Cleanup",
+      tools: "Premiere Pro · Audition",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/long-interview.jpg",
+      videoUrl: "assets/videos/long-interview.mp4",
+      summary:
+        "Warm, authentic interview piece balancing clean dialogue mixing with supportive B-roll storytelling."
     }
   ],
 
   // --------------------------------------------------------------------------
-  // 2. SHORT-FORM REELS (9:16 Vertical — TikTok / Instagram Reels / Shorts)
-  // Categories: Brand Ad, Fast-Paced, Cinematic
+  // 2. SHORT-FORM REELS (9:16 Vertical — from BL 1)
   // --------------------------------------------------------------------------
   reels: [
     {
-      id: "reel-1",
-      title: "Dark Roast Ritual",
-      client: "Obsidian Coffee Roasters",
-      category: "Brand Ad",
-      duration: "00:28",
-      metric: "1.4M Views",
-      role: "Shoot · Edit · Foley Sound Design",
+      id: "reel-twin-villa",
+      title: "Twin Villa Showcase",
+      client: "Real Estate",
+      category: "Real Estate",
+      duration: "01:05",
+      metric: "4K Vertical",
+      role: "Edit · Music Sync · Color Grade",
       tools: "Premiere Pro · DaVinci Resolve",
-      thumbnail: "assets/images/reel-vertical-1.jpg",
-      videoUrl: "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+      thumbnail: "assets/images/thumbs/reel-twin-villa.jpg",
+      videoUrl: "assets/reels/reel-twin-villa.mp4",
       summary:
-        "Tactile macro product reel driven by hyper-detailed ASMR espresso foley, whip-pan match cuts, and warm tungsten highlights."
+        "Vertical property showcase highlighting exterior architecture, spacious interiors, and smooth gimbal pacing."
     },
     {
-      id: "reel-2",
-      title: "Concrete Dusk — Street Edit",
-      client: "Verve Apparel",
-      category: "Fast-Paced",
-      duration: "00:19",
-      metric: "890K Views",
-      role: "Editor · Speed Ramps · VFX",
+      id: "reel-kethya-sale",
+      title: "Kethya Villa Campaign",
+      client: "Real Estate",
+      category: "Real Estate",
+      duration: "01:05",
+      metric: "9:16 Reel",
+      role: "Scripted Edit · Motion Callouts · Audio",
+      tools: "Premiere Pro · After Effects",
+      thumbnail: "assets/images/thumbs/reel-kethya-sale.jpg",
+      videoUrl: "assets/reels/reel-kethya-sale.mp4",
+      summary:
+        "Conversion-focused scripted real estate reel combining host presentation with crisp lifestyle cutaways."
+    },
+    {
+      id: "reel-kethya-tour",
+      title: "Kethya Villa Walkthrough",
+      client: "Real Estate",
+      category: "Real Estate",
+      duration: "01:05",
+      metric: "9:16 Tour",
+      role: "Vertical Edit · Color · Sound",
+      tools: "Premiere Pro · DaVinci Resolve",
+      thumbnail: "assets/images/thumbs/reel-kethya-tour.jpg",
+      videoUrl: "assets/reels/reel-kethya-tour.mp4",
+      summary:
+        "Clean mobile-first walkthrough highlighting key architectural details and living spaces for social buyers."
+    },
+    {
+      id: "reel-event-promo",
+      title: "Live Event Shoutout",
+      client: "Event Campaign",
+      category: "Event",
+      duration: "01:11",
+      metric: "Social Promo",
+      role: "Fast-Paced Edit · Sound Design",
+      tools: "Premiere Pro · After Effects",
+      thumbnail: "assets/images/thumbs/reel-event-promo.jpg",
+      videoUrl: "assets/reels/reel-event-promo.mp4",
+      summary:
+        "Punchy vertical social announcement crafted to grab attention in the first three seconds."
+    },
+    {
+      id: "reel-countdown",
+      title: "Event Countdown Teaser",
+      client: "Event Launch",
+      category: "Event",
+      duration: "00:17",
+      metric: "17s Hook",
+      role: "Motion Edit · Rhythm Cuts",
       tools: "After Effects · Premiere Pro",
-      thumbnail: "assets/images/reel-vertical-2.jpg",
-      videoUrl: "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+      thumbnail: "assets/images/thumbs/reel-countdown.jpg",
+      videoUrl: "assets/reels/reel-countdown.mp4",
       summary:
-        "High-energy street lookbook cut with optical flow speed ramps, punchy bass transitions, and dynamic typography overlays."
+        "Snappy 17-second vertical countdown teaser engineered for Instagram Reels, TikTok, and Stories."
     },
     {
-      id: "reel-3",
-      title: "Highland Mist — Travel Film",
-      client: "Aether Travel",
-      category: "Cinematic",
-      duration: "00:34",
-      metric: "2.1M Views",
-      role: "Aerial Edit · Color Grade · Sound",
-      tools: "DaVinci Resolve Studio",
-      thumbnail: "assets/images/reel-vertical-3.jpg",
-      videoUrl: "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+      id: "reel-motion-area",
+      title: "Potential Area Motion Map",
+      client: "Real Estate Info",
+      category: "Motion",
+      duration: "01:05",
+      metric: "Motion GFX",
+      role: "2D/3D Map Animation · Edit",
+      tools: "After Effects · Premiere Pro",
+      thumbnail: "assets/images/thumbs/reel-motion-area.jpg",
+      videoUrl: "assets/reels/reel-motion-area.mp4",
       summary:
-        "Atmospheric vertical expedition film balancing sweeping highland reveals with rich ambient wind design and organic golden-hour grading."
+        "Animated location-potential explainer combining aerial footage with clean map graphics and callouts."
     }
   ],
 
   // --------------------------------------------------------------------------
-  // 3. PHOTOGRAPHY GALLERY
-  // Categories: Portraits, Street, Product, Events
+  // 3. PHOTOGRAPHY GALLERY (Real Photographs from G:\Bong Reak Sa\Image)
   // --------------------------------------------------------------------------
   photos: [
     {
       id: "photo-1",
-      title: "Quiet Resolve",
-      category: "Portraits",
-      location: "Studio B · Los Angeles",
-      camera: "Sony A7IV · 85mm f/1.4",
-      settings: "1/250s · f/2.0 · ISO 160",
-      aspect: "portrait",
-      src: "assets/images/photo-portrait.jpg",
-      caption: "Editorial portrait using single-source feathered softbox lighting and negative fill."
+      title: "Live Stage Vocalist",
+      category: "Events",
+      location: "Live Music Festival",
+      camera: "Sony A7 IV · 95mm",
+      settings: "1/160s · f/4.0 · ISO 1600",
+      aspect: "landscape",
+      src: "assets/images/photos/event-concert-1.jpg",
+      caption: "Low-light concert performance photography capturing warm stage lighting and crisp subject separation."
     },
     {
       id: "photo-2",
-      title: "After the Rain",
-      category: "Street",
-      location: "Shinjuku · Tokyo",
-      camera: "Leica Q3 · 28mm f/1.7",
-      settings: "1/125s · f/1.7 · ISO 800",
-      aspect: "portrait",
-      src: "assets/images/photo-street.jpg",
-      caption: "Handheld night documentary study capturing warm lantern glow across rain-slicked alleys."
+      title: "Acoustic Spotlight",
+      category: "Events",
+      location: "Evening Stage Session",
+      camera: "Sony A7 IV · 97mm",
+      settings: "1/160s · f/4.0 · ISO 1600",
+      aspect: "landscape",
+      src: "assets/images/photos/event-concert-2.jpg",
+      caption: "Candid live vocalist frame balancing cool ambient LED stage backlight with natural skin tones."
     },
     {
       id: "photo-3",
-      title: "Chrono Obsidian",
-      category: "Product",
-      location: "Commercial Tabletop",
-      camera: "Sony A7R V · 90mm Macro",
-      settings: "1/160s · f/5.6 · ISO 100",
-      aspect: "portrait",
-      src: "assets/images/photo-product.jpg",
-      caption: "Luxury timepiece campaign shoot styled on wet volcanic basalt with dual hard rim lights."
+      title: "Night Festival Booth",
+      category: "Events",
+      location: "Night Market Activation",
+      camera: "Sony A7 IV · 41mm",
+      settings: "1/160s · f/4.0 · ISO 1600",
+      aspect: "landscape",
+      src: "assets/images/photos/event-night-booth.jpg",
+      caption: "Evening brand activation portrait framed against warm neon signage and dark crowd depth."
     },
     {
       id: "photo-4",
-      title: "Backstage Haze",
-      category: "Events",
-      location: "The Fonda · Live Tour",
-      camera: "Sony A7IV · 35mm f/1.4",
-      settings: "1/320s · f/1.8 · ISO 1600",
+      title: "Water Park Splash",
+      category: "Outdoor",
+      location: "Summer Field Trip",
+      camera: "Canon EOS 5D Mark IV · 125mm",
+      settings: "1/800s · f/4.5 · ISO 250",
       aspect: "landscape",
-      src: "assets/images/photo-event.jpg",
-      caption: "Side-stage documentary coverage capturing candid lighting beams during the encore."
+      src: "assets/images/photos/outdoor-waterpark.jpg",
+      caption: "High-shutter-speed action capture freezing water spray and genuine mid-ride joy."
     },
     {
       id: "photo-5",
-      title: "Volcanic Horizon",
-      category: "Street",
-      location: "Highlands · Iceland",
-      camera: "Sony FX3 · 24-70mm GM II",
-      settings: "1/500s · f/4.0 · ISO 200",
+      title: "Coastal Horizon Jump",
+      category: "Outdoor",
+      location: "Beach Excursion",
+      camera: "Canon EOS 5D Mark IV · 70mm",
+      settings: "1/1000s · f/4.5 · ISO 320",
       aspect: "landscape",
-      src: "assets/images/video-doc.jpg",
-      caption: "Still frame pulled from location scouting at golden hour above the mist line."
+      src: "assets/images/photos/outdoor-beach-jump.jpg",
+      caption: "Group lifestyle action frame shot at 1/1000s along the shoreline."
     },
     {
       id: "photo-6",
-      title: "Midnight Asphalt",
-      category: "Product",
-      location: "Shibuya · Commercial Night",
-      camera: "Sony A7IV · 35mm f/1.4",
-      settings: "1/200s · f/1.8 · ISO 1250",
+      title: "Nature Discovery",
+      category: "Portraits",
+      location: "Outdoor Trip",
+      camera: "Canon EOS 5D Mark IV · 115mm",
+      settings: "1/125s · f/3.2 · ISO 640",
       aspect: "landscape",
-      src: "assets/images/video-commercial.jpg",
-      caption: "Commercial automotive night still capturing wet asphalt neon reflections and crisp body lines."
+      src: "assets/images/photos/portrait-nature.jpg",
+      caption: "Telephoto candid portrait using shallow depth of field to isolate a quiet moment outdoors."
+    },
+    {
+      id: "photo-7",
+      title: "Halloween Character Portrait",
+      category: "Portraits",
+      location: "Themed Event Studio",
+      camera: "Canon EOS 5D Mark IV · 120mm",
+      settings: "1/200s · f/3.5 · ISO 400",
+      aspect: "landscape",
+      src: "assets/images/photos/portrait-halloween.jpg",
+      caption: "Themed costume portrait captured with rich contrast and crisp subject pop."
+    },
+    {
+      id: "photo-8",
+      title: "Lunar New Year Studio",
+      category: "Portraits",
+      location: "Festive Backdrop",
+      camera: "Canon EOS 5D Mark III · 88mm",
+      settings: "1/200s · f/4.0 · ISO 250",
+      aspect: "landscape",
+      src: "assets/images/photos/portrait-lunar.jpg",
+      caption: "Vibrant festive portrait lit evenly against a rich red Lunar New Year studio set."
+    },
+    {
+      id: "photo-9",
+      title: "Studio Classroom Moment",
+      category: "Commercial",
+      location: "Education Campaign",
+      camera: "Canon EOS R6 Mark II · 70mm",
+      settings: "1/250s · f/2.8 · ISO 400",
+      aspect: "landscape",
+      src: "assets/images/photos/campus-studio.jpg",
+      caption: "Clean high-key commercial campaign photography captured for print and digital enrollment ads."
+    },
+    {
+      id: "photo-10",
+      title: "Science Lab Ignition",
+      category: "Commercial",
+      location: "Campus Laboratory",
+      camera: "Canon EOS 5D Mark IV · 35mm",
+      settings: "1/200s · f/4.0 · ISO 250",
+      aspect: "landscape",
+      src: "assets/images/photos/campus-science.jpg",
+      caption: "Documentary editorial frame capturing a live flame reaction during a student science demonstration."
+    },
+    {
+      id: "photo-11",
+      title: "Chemistry Workshop",
+      category: "Commercial",
+      location: "Campus Laboratory",
+      camera: "Canon EOS 5D Mark IV · 100mm",
+      settings: "1/160s · f/6.3 · ISO 800",
+      aspect: "landscape",
+      src: "assets/images/photos/campus-lab.jpg",
+      caption: "16:9 widescreen editorial still framed with clean leading lines and balanced laboratory lighting."
+    },
+    {
+      id: "photo-12",
+      title: "Creative Studio Focus",
+      category: "Portraits",
+      location: "Classroom Documentary",
+      camera: "Canon EOS R6 Mark II · 72mm",
+      settings: "1/160s · f/4.0 · ISO 500",
+      aspect: "landscape",
+      src: "assets/images/photos/campus-art.jpg",
+      caption: "Natural-light candid documentary portrait capturing concentration during an art session."
+    },
+    {
+      id: "photo-13",
+      title: "Campus Facade Visualization",
+      category: "Commercial",
+      location: "Architectural Visual",
+      camera: "Architectural Perspective",
+      settings: "16:9 Widescreen Render",
+      aspect: "landscape",
+      src: "assets/images/photos/arch-campus.jpg",
+      caption: "Wide exterior architectural visualization highlighting modern building geometry and landscaping."
     }
   ],
 
   // --------------------------------------------------------------------------
-  // 4. COLOR GRADING — INTERACTIVE BEFORE / AFTER COMPARISONS
-  // Provide pixel-aligned before (LOG/RAW) and after (Graded) image pairs.
+  // 4. COLOR GRADING — REAL CANON C-LOG 3 BEFORE / AFTER (4Q5A3821.mov)
   // --------------------------------------------------------------------------
   colorGrades: [
     {
-      id: "grade-1",
-      title: "Neon Rain — Night Film Emulation",
-      cameraProfile: "Sony FX3 · S-Log3 / S-Gamut3.Cine",
-      lookProfile: "Kodak 2383 Split-Tone + Halation",
+      id: "clog-1",
+      title: "Campus Exterior — Commercial Rec.709 Grade",
+      cameraProfile: "Canon EOS R6 Mark II · Canon Log 3 (C-Log 3)",
+      lookProfile: "C-Log 3 → Clean Commercial Rec.709",
       software: "DaVinci Resolve Studio",
-      beforeLabel: "BEFORE · S-LOG3 FLAT",
-      afterLabel: "AFTER · GRADED 2383",
-      beforeImage: "assets/images/grade-neon-before.jpg",
-      afterImage: "assets/images/grade-neon-after.jpg",
+      beforeLabel: "BEFORE · CANON C-LOG 3",
+      afterLabel: "AFTER · COMMERCIAL REC.709",
+      beforeImage: "assets/images/grades/clog-1-before.jpg",
+      afterImage: "assets/images/grades/clog-1-after.jpg",
       notes:
-        "Restored deep shadow density without crushing detail, balanced magenta/cyan neon spill, and protected natural warm skin tones with a dedicated qualifier node."
+        "Converted flat Canon C-Log 3 exterior gimbal footage (`4Q5A3821.mov`) to balanced commercial Rec.709 — restoring deep navy suit shadows, warm sandstone architecture, natural greenery, and soft cloud highlight roll-off."
     },
     {
-      id: "grade-2",
-      title: "Midnight Velocity — Commercial Automotive",
-      cameraProfile: "RED V-Raptor · IPP2 Log3G10",
-      lookProfile: "High-Contrast Teal & Tungsten Commercial",
+      id: "clog-2",
+      title: "Campus Exterior — Warm Golden Film Look",
+      cameraProfile: "Canon EOS R6 Mark II · Canon Log 3 (C-Log 3)",
+      lookProfile: "C-Log 3 → Warm Tungsten & Soft Teal Shadows",
       software: "DaVinci Resolve Studio",
-      beforeLabel: "BEFORE · LOG3G10",
-      afterLabel: "AFTER · COMMERCIAL GRADE",
-      beforeImage: "assets/images/grade-commercial-before.jpg",
-      afterImage: "assets/images/video-commercial.jpg",
+      beforeLabel: "BEFORE · CANON C-LOG 3",
+      afterLabel: "AFTER · GOLDEN FILM GRADE",
+      beforeImage: "assets/images/grades/clog-2-before.jpg",
+      afterImage: "assets/images/grades/clog-2-after.jpg",
       notes:
-        "Built aggressive contrast curve for glossy paint reflections, cooled street midtones into steel cyan, and pushed headlight highlights into warm amber."
+        "Filmic warm-highlight grade derived from the same C-Log 3 clip, pushing golden sunlit tones into the arched facade while keeping clean cool depth in the glass reflections and shadows."
     },
     {
-      id: "grade-3",
-      title: "Beyond the Ridge — Naturalistic Doc Look",
-      cameraProfile: "Sony FX6 · S-Log3 10-bit 4:2:2",
-      lookProfile: "Organic Filmic Earth & Gold",
+      id: "clog-3",
+      title: "Campus Exterior — Crisp Editorial Daylight",
+      cameraProfile: "Canon EOS R6 Mark II · Canon Log 3 (C-Log 3)",
+      lookProfile: "C-Log 3 → Neutral Architectural Editorial",
       software: "DaVinci Resolve Studio",
-      beforeLabel: "BEFORE · S-LOG3 RAW",
-      afterLabel: "AFTER · DOC MASTER",
-      beforeImage: "assets/images/grade-doc-before.jpg",
-      afterImage: "assets/images/video-doc.jpg",
+      beforeLabel: "BEFORE · CANON C-LOG 3",
+      afterLabel: "AFTER · EDITORIAL GRADE",
+      beforeImage: "assets/images/grades/clog-3-before.jpg",
+      afterImage: "assets/images/grades/clog-3-after.jpg",
       notes:
-        "Preserved highlight roll-off across low highland clouds while deepening volcanic terrain shadows and warming golden-hour atmospheric haze."
+        "Neutral, crisp architectural look tailored for corporate and real estate films — clean concrete tones, accurate flag colors, and punchy micro-contrast without clipping sky detail."
     }
   ],
 
@@ -293,52 +462,52 @@ window.PORTFOLIO_DATA = {
   // 5. ABOUT, TOOLS & CLIENT WORKFLOW
   // --------------------------------------------------------------------------
   about: {
-    headline: "One creative partner from raw cards to final master.",
+    headline: "From raw camera cards to finished commercial stories.",
     bio: [
-      "I partner with founders, creative agencies, musicians, and creators to turn raw footage and concepts into cohesive visual stories. Whether you need a razor-sharp commercial edit, scroll-stopping vertical reels, editorial photography, or filmic color grading — every frame is built with intention.",
-      "Every delivery comes organized, review-ready (Frame.io / Google Drive), and formatted cleanly for every platform so checking progress and approving cuts feels effortless."
+      "I am a Video Editor, Colorist, and Photographer experienced across commercial TVCs, real estate campaigns, corporate events, live concerts, and educational brand storytelling.",
+      "Working across Canon EOS R6 Mark II, Canon 5D Mark IV, and Sony A7 IV pipelines — including Canon C-Log 3 color grading — I deliver clean, fast-turnaround edits in both 16:9 widescreen and 9:16 vertical social formats."
     ],
     tools: [
-      "DaVinci Resolve Studio",
       "Adobe Premiere Pro",
+      "DaVinci Resolve Studio",
       "After Effects",
-      "Lightroom Classic",
-      "Photoshop",
-      "Frame.io Review"
+      "Adobe Lightroom",
+      "Adobe Photoshop",
+      "Canon C-Log 3 Grading"
     ],
     services: [
       {
-        title: "Long-Form Editing",
-        desc: "Commercials, YouTube essays, documentaries, and music videos with clean pacing and bespoke sound design."
+        title: "Long-Form Video Editing",
+        desc: "Commercial TVCs, event highlights, corporate MOU recaps, interviews, and documentary trip films in 4K."
       },
       {
-        title: "Short-Form Reels",
-        desc: "Vertical 9:16 cuts engineered for retention on Instagram Reels, TikTok, and YouTube Shorts."
+        title: "Short-Form Social Reels",
+        desc: "Vertical 9:16 property tours, event countdowns, and motion-graphic reels built for Facebook, Reels, and TikTok."
       },
       {
-        title: "Photography & Retouch",
-        desc: "Editorial portraits, product campaigns, street & live event coverage delivered in full-res web & print formats."
+        title: "Photography & Retouching",
+        desc: "Live concerts, corporate events, commercial studio campaigns, and outdoor lifestyle coverage on Canon & Sony systems."
       },
       {
-        title: "Color Grading",
-        desc: "10-bit LOG & RAW color pipelines in DaVinci Resolve with custom film emulation and shot-matching."
+        title: "C-Log 3 Color Grading",
+        desc: "Log-to-Rec.709 color management, shot matching, and custom commercial or filmic looks in DaVinci Resolve."
       }
     ],
     workflow: [
       {
         step: "01",
-        title: "Brief & Footage Drop",
-        desc: "Share your vision, reference links, and raw files via Google Drive, Frame.io, or Dropbox."
+        title: "Brief & Raw Media",
+        desc: "Align on story goals, aspect ratios (16:9 / 9:16), music mood, and project timeline."
       },
       {
         step: "02",
-        title: "First Cut & Review",
-        desc: "Receive a clean timecoded draft within 48–72 hours for fast, frame-accurate feedback."
+        title: "Edit, Motion & Review",
+        desc: "Assemble clean narrative pacing, graphics, and sound design for quick feedback rounds."
       },
       {
         step: "03",
-        title: "Grade, Sound & Master",
-        desc: "Final polish, DaVinci color grade, audio mastering, and multi-aspect exports ready to publish."
+        title: "Color Grade & Final Master",
+        desc: "C-Log 3 color grading, audio polish, and platform-ready exports for web, broadcast, and social."
       }
     ]
   }
