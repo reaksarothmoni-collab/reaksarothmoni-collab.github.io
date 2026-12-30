@@ -12,10 +12,12 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   // State
-  const PHOTO_INITIAL_COUNT = 3;
+  const INITIAL_VISIBLE_COUNT = 3;
   let activeVideoCat = "All";
   let activeReelCat = "All";
   let activePhotoCat = "All";
+  let videosExpanded = false;
+  let reelsExpanded = false;
   let photosExpanded = false;
   let filteredPhotos = [...data.photos];
   let currentPhotoIdx = 0;
@@ -205,8 +207,20 @@
     const categories = ["All", ...new Set(data.videos.map((v) => v.category))];
     renderFilterButtons("#video-filters", categories, activeVideoCat, (cat) => {
       activeVideoCat = cat;
+      videosExpanded = false;
       renderVideos();
     });
+
+    const toggleBtn = $("#video-toggle-btn");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        videosExpanded = !videosExpanded;
+        renderVideos();
+        if (!videosExpanded) {
+          $("#videos")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
     renderVideos();
   }
 
@@ -216,8 +230,12 @@
         ? data.videos
         : data.videos.filter((v) => v.category === activeVideoCat);
 
+    const visibleItems = videosExpanded
+      ? items
+      : items.slice(0, INITIAL_VISIBLE_COUNT);
+
     const grid = $("#video-grid");
-    grid.innerHTML = items
+    grid.innerHTML = visibleItems
       .map(
         (item) => `
         <article class="video-card" tabindex="0" data-video-id="${escapeAttr(item.id)}" role="button" aria-label="Watch ${escapeAttr(item.title)}">
@@ -259,6 +277,8 @@
         }
       });
     });
+
+    updateMoreButton("#video-more-wrap", "#video-toggle-btn", "#video-toggle-label", items.length, videosExpanded);
   }
 
   /* ========================================================================
@@ -268,8 +288,20 @@
     const categories = ["All", ...new Set(data.reels.map((r) => r.category))];
     renderFilterButtons("#reel-filters", categories, activeReelCat, (cat) => {
       activeReelCat = cat;
+      reelsExpanded = false;
       renderReels();
     });
+
+    const toggleBtn = $("#reel-toggle-btn");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        reelsExpanded = !reelsExpanded;
+        renderReels();
+        if (!reelsExpanded) {
+          $("#reels")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
     renderReels();
   }
 
@@ -279,8 +311,12 @@
         ? data.reels
         : data.reels.filter((r) => r.category === activeReelCat);
 
+    const visibleItems = reelsExpanded
+      ? items
+      : items.slice(0, INITIAL_VISIBLE_COUNT);
+
     const grid = $("#reel-grid");
-    grid.innerHTML = items
+    grid.innerHTML = visibleItems
       .map(
         (reel) => `
         <article class="reel-card" tabindex="0" data-reel-id="${escapeAttr(reel.id)}" role="button" aria-label="Watch reel ${escapeAttr(reel.title)}">
@@ -317,6 +353,8 @@
         }
       });
     });
+
+    updateMoreButton("#reel-more-wrap", "#reel-toggle-btn", "#reel-toggle-label", items.length, reelsExpanded);
   }
 
   /* ========================================================================
@@ -375,7 +413,7 @@
 
     const visiblePhotos = photosExpanded
       ? filteredPhotos
-      : filteredPhotos.slice(0, PHOTO_INITIAL_COUNT);
+      : filteredPhotos.slice(0, INITIAL_VISIBLE_COUNT);
 
     const grid = $("#photo-grid");
     grid.innerHTML = visiblePhotos
@@ -392,22 +430,7 @@
       )
       .join("");
 
-    // Show / Hide button below grid
-    const moreWrap = $("#photo-more-wrap");
-    const toggleBtn = $("#photo-toggle-btn");
-    const toggleLabel = $("#photo-toggle-label");
-    if (moreWrap && toggleBtn && toggleLabel) {
-      const hiddenCount = filteredPhotos.length - PHOTO_INITIAL_COUNT;
-      if (hiddenCount > 0) {
-        moreWrap.hidden = false;
-        toggleBtn.setAttribute("aria-expanded", String(photosExpanded));
-        toggleLabel.textContent = photosExpanded
-          ? "Show Less"
-          : `Show More Photos (+${hiddenCount})`;
-      } else {
-        moreWrap.hidden = true;
-      }
-    }
+    updateMoreButton("#photo-more-wrap", "#photo-toggle-btn", "#photo-toggle-label", filteredPhotos.length, photosExpanded);
 
     $$(".photo-card", grid).forEach((card) => {
       const open = () => openLightbox(Number(card.dataset.photoIdx));
@@ -710,6 +733,20 @@
   /* ========================================================================
      SHARED UTILITIES
      ======================================================================== */
+  function updateMoreButton(wrapSel, btnSel, labelSel, totalCount, isExpanded) {
+    const moreWrap = $(wrapSel);
+    const toggleBtn = $(btnSel);
+    const toggleLabel = $(labelSel);
+    if (!moreWrap || !toggleBtn || !toggleLabel) return;
+    if (totalCount > INITIAL_VISIBLE_COUNT) {
+      moreWrap.hidden = false;
+      toggleBtn.setAttribute("aria-expanded", String(isExpanded));
+      toggleLabel.textContent = isExpanded ? "Show Less" : "Show More";
+    } else {
+      moreWrap.hidden = true;
+    }
+  }
+
   function renderFilterButtons(selector, categories, active, onSelect) {
     const wrap = $(selector);
     wrap.innerHTML = categories
