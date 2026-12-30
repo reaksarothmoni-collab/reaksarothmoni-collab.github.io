@@ -31,7 +31,7 @@
   function hydrateProfile() {
     const { profile, showreel, about } = data;
 
-    document.title = `${profile.fullName} — ${profile.role}`;
+    document.title = profile.pageTitle || `${profile.fullName} — ${profile.role}`;
     $("#nav-brand-mark").textContent = profile.brandMark;
     $("#hero-eyebrow").textContent = profile.heroEyebrow;
     $("#hero-location").textContent = profile.location;

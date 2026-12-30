@@ -9,6 +9,7 @@
 
 window.PORTFOLIO_DATA = {
   profile: {
+    pageTitle: "Reaksa's Portfolio",
     brandMark: "ROTHMONI REAKSA",
     fullName: "Rothmoni Reaksa",
     role: "Video Editor & Photographer",
