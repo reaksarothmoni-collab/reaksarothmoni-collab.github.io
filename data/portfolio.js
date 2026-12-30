@@ -576,7 +576,7 @@ window.PORTFOLIO_DATA = {
 
   // --------------------------------------------------------------------------
   // 2. SHORT-FORM REELS (9:16 Vertical — All vertical videos from BL 1)
-  // Categories: Real Estate, Infrastructure, Event, Motion & Review
+  // Categories: Real Estate, Infrastructure, Event, Motion & Review, 3D
   // --------------------------------------------------------------------------
   reels: [
     // --- REAL ESTATE ---
@@ -696,19 +696,34 @@ window.PORTFOLIO_DATA = {
       summary:
         "Punchy vertical social announcement crafted to grab attention in the first three seconds."
     },
+    // --- 3D ---
+    {
+      id: "reel-newyear-3d",
+      title: "New Year 3D Countdown",
+      client: "3D Animation",
+      category: "3D",
+      duration: "00:26",
+      metric: "3D Render",
+      role: "3D Modeling · Animation · Lighting · Edit",
+      tools: "3D Render · After Effects · Premiere Pro",
+      thumbnail: "assets/images/thumbs/reel-newyear-3d.jpg",
+      videoUrl: "assets/reels/reel-newyear-3d.mp4",
+      summary:
+        "Full vertical 3D countdown animation featuring a sculpted villa facade, animated fountain, spotlights, and golden 3D typography."
+    },
     {
       id: "reel-countdown",
-      title: "Event Countdown Teaser",
+      title: "Event 3D Countdown Teaser",
       client: "Event Launch",
-      category: "Event",
+      category: "3D",
       duration: "00:17",
-      metric: "17s Hook",
-      role: "Motion Edit · Rhythm Cuts",
-      tools: "After Effects · Premiere Pro",
+      metric: "3D Teaser",
+      role: "3D Motion · Rhythm Cuts · Sound",
+      tools: "3D Motion · After Effects · Premiere Pro",
       thumbnail: "assets/images/thumbs/reel-countdown.jpg",
       videoUrl: "assets/reels/reel-countdown.mp4",
       summary:
-        "Snappy 17-second vertical countdown teaser engineered for Instagram Reels, TikTok, and Stories."
+        "Snappy 17-second vertical 3D countdown teaser engineered for Instagram Reels, TikTok, and Stories."
     },
 
     // --- MOTION & REVIEW ---
