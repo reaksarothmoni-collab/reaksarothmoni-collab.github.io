@@ -24,6 +24,7 @@ window.PORTFOLIO_DATA = {
     socials: [
       { label: "Telegram", url: "https://t.me/ReksaRoth", handle: "@ReksaRoth" },
       { label: "Behance", url: "https://www.behance.net/reaksa9", handle: "reaksa9" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/reaksa-roth-827175263?utm_source=share_via&utm_content=profile&utm_medium=member_android", handle: "Reaksa Roth" },
       { label: "0966237917", url: "tel:+855966237917", handle: "Phone" }
     ],
     stats: [

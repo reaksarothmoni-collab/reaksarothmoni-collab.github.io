@@ -108,6 +108,7 @@
     const contactIcons = {
       telegram: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.34a1.1 1.1 0 0 0-1.15-.19L2.7 11.17a1.05 1.05 0 0 0 .06 1.98l4.53 1.56 1.75 5.41a1.05 1.05 0 0 0 1.77.38l2.58-2.66 4.71 3.45a1.1 1.1 0 0 0 1.72-.66l2.8-15.16a1.1 1.1 0 0 0-.68-1.13zm-4.18 3.6-8.4 7.4-.3 3.24-1.08-3.36 9.78-7.28z"/></svg>`,
       behance: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 11.2c.9-.45 1.4-1.18 1.4-2.2 0-1.86-1.38-2.8-3.78-2.8H2v11.6h5.52c2.58 0 4.22-1.12 4.22-3.28 0-1.58-.78-2.72-2.14-3.32zM4.65 8.2h2.25c1 0 1.58.4 1.58 1.18 0 .82-.58 1.24-1.58 1.24H4.65V8.2zm2.5 7.58H4.65v-2.96h2.5c1.14 0 1.84.48 1.84 1.48 0 1.04-.68 1.48-1.84 1.48zM20.2 7.2h-4.7v1.5h4.7V7.2zm-2.32 2.4c-2.66 0-4.48 1.82-4.48 4.44 0 2.7 1.78 4.36 4.56 4.36 2.04 0 3.52-.9 4.14-2.54h-2.18c-.32.56-.98.9-1.88.9-1.26 0-2.06-.66-2.2-1.92h6.46c.04-.28.06-.58.06-.92 0-2.52-1.7-4.32-4.48-4.32zm-1.98 3.54c.16-1.08.88-1.78 1.98-1.78 1.12 0 1.82.7 1.94 1.78H15.9z"/></svg>`,
+      linkedin: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
       phone: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`
     };
 
@@ -120,25 +121,60 @@
             ? "telegram"
             : /behance/i.test(soc.url)
               ? "behance"
-              : "";
-        const targetAttrs = isTel ? "" : ' target="_blank" rel="noopener noreferrer"';
-        const tip = isTel
-          ? `Call ${soc.label}`
-          : `${soc.label}${soc.handle ? ` (${soc.handle})` : ""}`;
+              : /linkedin/i.test(soc.url)
+                ? "linkedin"
+                : "";
+        if (isTel) {
+          return `
+        <button type="button" class="social-link social-icon-btn social-phone-btn" data-phone-num="${escapeAttr(soc.label)}" data-phone-href="${escapeAttr(soc.url)}" aria-label="Show phone number" aria-expanded="false" title="Click to reveal phone number">
+          ${contactIcons.phone}
+          <span class="phone-reveal-text" hidden></span>
+        </button>`;
+        }
+        const tip = `${soc.label}${soc.handle ? ` (${soc.handle})` : ""}`;
         const iconMarkup = key && contactIcons[key];
         if (iconMarkup) {
           return `
-        <a class="social-link social-icon-btn" href="${escapeAttr(soc.url)}"${targetAttrs} aria-label="${escapeAttr(tip)}" title="${escapeAttr(tip)}">
+        <a class="social-link social-icon-btn" href="${escapeAttr(soc.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr(tip)}" title="${escapeAttr(tip)}">
           ${iconMarkup}
         </a>`;
         }
         return `
-        <a class="social-link" href="${escapeAttr(soc.url)}"${targetAttrs}>
+        <a class="social-link" href="${escapeAttr(soc.url)}" target="_blank" rel="noopener noreferrer">
           <span>${escapeHtml(soc.label)}</span>
           <span aria-hidden="true">&nearr;</span>
         </a>`;
       })
       .join("");
+
+    // Click phone logo to reveal number (second click calls)
+    $$(".social-phone-btn", $("#social-links")).forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const num = btn.dataset.phoneNum || "";
+        const href = btn.dataset.phoneHref || "";
+        const textEl = $(".phone-reveal-text", btn);
+        const alreadyRevealed = btn.classList.contains("is-revealed");
+
+        if (!alreadyRevealed) {
+          btn.classList.add("is-revealed");
+          btn.setAttribute("aria-expanded", "true");
+          btn.setAttribute("aria-label", `Call ${num}`);
+          btn.setAttribute("title", `Click again to call ${num}`);
+          if (textEl) {
+            textEl.textContent = num;
+            textEl.hidden = false;
+          }
+          try {
+            await navigator.clipboard.writeText(num);
+            showToast(`Copied ${num}`);
+          } catch {
+            showToast(`Phone: ${num}`);
+          }
+        } else if (href) {
+          window.location.href = href;
+        }
+      });
+    });
 
     $("#footer-year").textContent = new Date().getFullYear();
     $("#footer-name").textContent = profile.fullName;

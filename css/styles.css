@@ -1290,6 +1290,27 @@ button {
   box-shadow: 0 10px 26px rgba(229, 169, 82, 0.16);
 }
 
+.social-phone-btn.is-revealed {
+  width: auto;
+  padding: 0 16px;
+  gap: 10px;
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+
+.phone-reveal-text {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.phone-reveal-text[hidden] {
+  display: none;
+}
+
 /* ==========================================================================
    FOOTER
    ========================================================================== */
