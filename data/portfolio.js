@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     availability: "Open to Full-Time & Freelance",
     availableNow: true,
     heroEyebrow: "VIDEO EDITOR · COLORIST · PHOTOGRAPHER",
-    heroHeadline: "Crafting frames that hold attention.",
+    heroHeadline: "Video and Photo Portfolio",
     heroSubheadline:
       "Commercial video editing, vertical real estate & event reels, editorial photography, and color grading — crafted to tell clear, memorable visual stories.",
     heroImage: "assets/images/hero-portrait.jpg",
