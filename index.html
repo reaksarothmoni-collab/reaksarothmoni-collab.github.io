@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Rivera — Video Editor &amp; Photographer</title>
+  <meta
+    name="description"
+    content="Portfolio of a Video Editor, Colorist, and Photographer showcasing commercial films, short-form reels, editorial photography, and DaVinci Resolve color grading."
+  />
+
+  <!-- Fonts: Clean geometric sans + editorial serif accent + technical mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle cinematic grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Top Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Back to top">
+        <span class="brand-rec" aria-hidden="true"></span>
+        <span id="nav-brand-mark">ALEX RIVERA</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#videos" data-nav="videos">Video</a>
+        <a href="#reels" data-nav="reels">Reels</a>
+        <a href="#photos" data-nav="photos">Photos</a>
+        <a href="#color" data-nav="color">Color Grade</a>
+        <a href="#about" data-nav="about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Book / Contact</a>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#videos">Long-Form Video</a>
+      <a href="#reels">Short-Form Reels</a>
+      <a href="#photos">Photography</a>
+      <a href="#color">Color Grading</a>
+      <a href="#about">About &amp; Workflow</a>
+      <a href="#contact" class="mobile-nav-cta">Book a Project</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =================================================================== -->
+    <!-- HERO SECTION                                                        -->
+    <!-- =================================================================== -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-backdrop">
+        <img id="hero-bg-img" src="assets/images/hero-cinema.jpg" alt="" />
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-meta-row">
+          <div class="availability-pill" id="availability-pill">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="availability-text">Available for Q1–Q2 Bookings</span>
+          </div>
+          <span class="mono-tag" id="hero-location">Los Angeles · Remote Worldwide</span>
+        </div>
+
+        <p class="hero-eyebrow" id="hero-eyebrow">VIDEO EDITOR · COLORIST · PHOTOGRAPHER</p>
+
+        <h1 class="hero-title" id="hero-headline">
+          Crafting frames that <em>hold attention.</em>
+        </h1>
+
+        <p class="hero-subtitle" id="hero-subheadline"></p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary btn-lg" id="play-showreel-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>
+            </svg>
+            <span>Watch Showreel</span>
+            <span class="btn-timecode" id="showreel-duration">01:28</span>
+          </button>
+
+          <a href="#videos" class="btn btn-ghost btn-lg">Explore Selected Work</a>
+        </div>
+
+        <!-- Quick-Check Category Jump Strip -->
+        <div class="quick-jump-strip" aria-label="Quick section jump">
+          <span class="quick-jump-label">Quick check:</span>
+          <a href="#videos" class="quick-chip">16:9 Films <span class="chip-count" id="count-videos">4</span></a>
+          <a href="#reels" class="quick-chip">9:16 Reels <span class="chip-count" id="count-reels">3</span></a>
+          <a href="#photos" class="quick-chip">Photography <span class="chip-count" id="count-photos">6</span></a>
+          <a href="#color" class="quick-chip">Before / After Grade <span class="chip-count" id="count-grades">3</span></a>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar" id="stats-bar"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 1. LONG-FORM VIDEO EDITING (16:9)                                   -->
+    <!-- =================================================================== -->
+    <section class="section" id="videos" aria-labelledby="videos-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 / MOTION</span>
+            <h2 class="section-title" id="videos-heading">Long-Form Video Editing</h2>
+            <p class="section-desc">
+              Commercials, documentaries, music videos, and creator films — click any project to watch in theater mode.
+            </p>
+          </div>
+          <div class="filter-bar" id="video-filters" role="tablist" aria-label="Filter videos by category"></div>
+        </div>
+
+        <div class="video-grid" id="video-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. SHORT-FORM REELS (9:16 VERTICAL)                                 -->
+    <!-- =================================================================== -->
+    <section class="section section-tinted" id="reels" aria-labelledby="reels-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 / VERTICAL</span>
+            <h2 class="section-title" id="reels-heading">Short-Form Reels</h2>
+            <p class="section-desc">
+              9:16 edits crafted for Reels, TikTok, and YouTube Shorts — tight hooks, punchy sound design, high watch-through.
+            </p>
+          </div>
+          <div class="filter-bar" id="reel-filters" role="tablist" aria-label="Filter reels by style"></div>
+        </div>
+
+        <div class="reel-grid" id="reel-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. PHOTOGRAPHY GALLERY                                              -->
+    <!-- =================================================================== -->
+    <section class="section" id="photos" aria-labelledby="photos-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03 / STILLS</span>
+            <h2 class="section-title" id="photos-heading">Photography Gallery</h2>
+            <p class="section-desc">
+              Editorial portraits, street moments, commercial products, and live events — click any frame for full-screen inspection.
+            </p>
+          </div>
+          <div class="filter-bar" id="photo-filters" role="tablist" aria-label="Filter photos by category"></div>
+        </div>
+
+        <div class="photo-grid" id="photo-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. COLOR GRADING — INTERACTIVE BEFORE / AFTER                       -->
+    <!-- =================================================================== -->
+    <section class="section section-tinted" id="color" aria-labelledby="color-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">04 / COLOR</span>
+            <h2 class="section-title" id="color-heading">Color Grading Showcase</h2>
+            <p class="section-desc">
+              Drag the divider left or right to compare flat camera LOG footage against the final DaVinci Resolve grade.
+            </p>
+          </div>
+          <div class="grade-quick-controls" aria-label="Quick wipe positions">
+            <button type="button" class="wipe-preset-btn" data-wipe="15">Show Graded</button>
+            <button type="button" class="wipe-preset-btn is-active" data-wipe="50">50 / 50 Split</button>
+            <button type="button" class="wipe-preset-btn" data-wipe="85">Show LOG</button>
+          </div>
+        </div>
+
+        <div class="grade-showcase">
+          <!-- Interactive Before / After Frame -->
+          <div class="compare-stage" id="compare-stage" tabindex="0" role="slider" aria-label="Before and after color grade comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <img id="compare-after-img" class="compare-img compare-after" src="" alt="Graded after image" draggable="false" />
+            <div class="compare-before-wrap" id="compare-before-wrap">
+              <img id="compare-before-img" class="compare-img compare-before" src="" alt="Flat LOG before image" draggable="false" />
+            </div>
+
+            <span class="compare-badge compare-badge-before" id="compare-before-label">BEFORE · LOG</span>
+            <span class="compare-badge compare-badge-after" id="compare-after-label">AFTER · GRADED</span>
+
+            <div class="compare-divider" id="compare-divider" aria-hidden="true">
+              <div class="compare-handle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technical Specs & Grade Switcher -->
+          <div class="grade-details-panel">
+            <div class="grade-info">
+              <h3 id="grade-title"></h3>
+              <p id="grade-notes" class="grade-notes"></p>
+              <dl class="grade-specs">
+                <div>
+                  <dt>Source Profile</dt>
+                  <dd id="grade-camera"></dd>
+                </div>
+                <div>
+                  <dt>Color Pipeline</dt>
+                  <dd id="grade-look"></dd>
+                </div>
+                <div>
+                  <dt>Software</dt>
+                  <dd id="grade-software"></dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="grade-selector" id="grade-selector" role="tablist" aria-label="Select color grading sample"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. ABOUT, SERVICES & WORKFLOW                                       -->
+    <!-- =================================================================== -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-lead">
+            <span class="section-index">05 / ABOUT</span>
+            <h2 class="section-title" id="about-heading"></h2>
+            <div id="about-bio" class="about-bio"></div>
+
+            <div class="tools-block">
+              <span class="mono-label">PRIMARY STACK</span>
+              <div class="tool-pills" id="tool-pills"></div>
+            </div>
+          </div>
+
+          <div class="services-grid" id="services-grid"></div>
+        </div>
+
+        <div class="workflow-band">
+          <span class="mono-label">HOW WE WORK TOGETHER</span>
+          <div class="workflow-steps" id="workflow-steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. CONTACT & BOOKING                                                -->
+    <!-- =================================================================== -->
+    <section class="section section-tinted" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-left">
+            <span class="section-index">06 / CONTACT</span>
+            <h2 class="section-title" id="contact-heading">Let's build your next project.</h2>
+            <p class="section-desc">
+              Need an editor, photographer, or colorist? Send a quick brief or copy my email — I reply within 24 hours.
+            </p>
+
+            <div class="direct-email-box">
+              <div>
+                <span class="mono-label">DIRECT EMAIL</span>
+                <a id="contact-email-link" href="mailto:hello@alexrivera.studio" class="email-address">
+                  hello@alexrivera.studio
+                </a>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-email-btn">
+                Copy Email
+              </button>
+            </div>
+
+            <div class="social-links" id="social-links"></div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-row">
+              <label class="field">
+                <span>Your Name</span>
+                <input type="text" name="name" placeholder="Jordan Lee" required />
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input type="email" name="email" placeholder="jordan@brand.com" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Project Type</span>
+              <select name="projectType">
+                <option value="Long-Form Video Editing">Long-Form Video Editing</option>
+                <option value="Short-Form Reels / TikTok">Short-Form Reels / TikTok</option>
+                <option value="Photography Shoot">Photography Shoot</option>
+                <option value="Color Grading">Color Grading (DaVinci Resolve)</option>
+                <option value="Full Package (Shoot + Edit + Photo)">Full Package (Shoot + Edit + Photo)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Project Brief &amp; Timeline</span>
+              <textarea
+                name="message"
+                rows="4"
+                placeholder="Tell me about the footage, vibe, deadline, or reference links..."
+                required
+              ></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-lg form-submit">
+              Send Project Inquiry
+            </button>
+            <p class="form-note" id="form-note">
+              Opens your email app automatically, or sends directly if Formspree is configured.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="footer-year"></span> <span id="footer-name"></span>. All rights reserved.</p>
+      <a href="#top" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- THEATER VIDEO MODAL (Supports both 16:9 and 9:16 vertical players)    -->
+  <!-- ===================================================================== -->
+  <div class="modal-overlay" id="video-modal" hidden role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog video-modal-dialog" id="video-modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close video player">&times;</button>
+
+      <div class="video-stage" id="video-stage"></div>
+
+      <div class="video-modal-meta">
+        <div class="video-modal-head">
+          <div>
+            <span class="mono-tag" id="video-modal-category"></span>
+            <h3 id="video-modal-title"></h3>
+          </div>
+          <a id="video-modal-external" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+            Open Source &nearr;
+          </a>
+        </div>
+        <p id="video-modal-summary" class="video-modal-summary"></p>
+        <div class="video-modal-specs" id="video-modal-specs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PHOTOGRAPHY LIGHTBOX MODAL                                            -->
+  <!-- ===================================================================== -->
+  <div class="modal-overlay" id="photo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="modal-backdrop" data-close-lightbox></div>
+    <div class="lightbox-shell">
+      <button type="button" class="modal-close" data-close-lightbox aria-label="Close photo viewer">&times;</button>
+
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">
+        &lsaquo;
+      </button>
+
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption class="lightbox-caption">
+          <div>
+            <h3 id="photo-modal-title"></h3>
+            <p id="lightbox-desc"></p>
+          </div>
+          <div class="lightbox-exif">
+            <span id="lightbox-camera"></span>
+            <span id="lightbox-settings"></span>
+            <span id="lightbox-counter" class="lightbox-counter"></span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">
+        &rsaquo;
+      </button>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/portfolio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
