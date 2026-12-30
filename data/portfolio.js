@@ -19,7 +19,7 @@ window.PORTFOLIO_DATA = {
     heroHeadline: "Crafting frames that hold attention.",
     heroSubheadline:
       "Commercial video editing, vertical real estate & event reels, editorial photography, and Canon C-Log 3 color grading — crafted to tell clear, memorable visual stories.",
-    heroImage: "assets/images/hero-cinema.jpg",
+    heroImage: "assets/images/hero-portrait.jpg",
     email: "reaksarothmoni@gmail.com",
     socials: [
       { label: "Telegram", url: "https://t.me/ReksaRoth", handle: "@ReksaRoth" },
