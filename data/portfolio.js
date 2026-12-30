@@ -9,8 +9,8 @@
 
 window.PORTFOLIO_DATA = {
   profile: {
-    brandMark: "REAKSA",
-    fullName: "Reaksa",
+    brandMark: "ROTHMONI REAKSA",
+    fullName: "Rothmoni Reaksa",
     role: "Video Editor & Photographer",
     location: "Phnom Penh, Cambodia · Available Worldwide",
     availability: "Open to Full-Time & Freelance",
@@ -417,6 +417,19 @@ window.PORTFOLIO_DATA = {
   // 4. COLOR GRADING — REAL CANON C-LOG 3 BEFORE / AFTER (4Q5A3821.mov)
   // --------------------------------------------------------------------------
   colorGrades: [
+    {
+      id: "clog-4",
+      title: "Classroom Documentary — Indoor C-Log 3 Grade",
+      cameraProfile: "Canon EOS R6 Mark II · Canon Log 3 (C-Log 3)",
+      lookProfile: "C-Log 3 → Clean Indoor Commercial Rec.709",
+      software: "DaVinci Resolve Studio",
+      beforeLabel: "BEFORE · CANON C-LOG 3",
+      afterLabel: "AFTER · INDOOR REC.709",
+      beforeImage: "assets/images/grades/clog-4-before.jpg",
+      afterImage: "assets/images/grades/clog-4-after.jpg",
+      notes:
+        "Converted flat Canon C-Log 3 indoor classroom footage (086A8677.mov) into clean commercial Rec.709 — deepening blazer shadows, warming natural skin tones under fluorescent lighting, and protecting white wall highlight detail."
+    },
     {
       id: "clog-1",
       title: "Campus Exterior — Commercial Rec.709 Grade",
