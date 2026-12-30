@@ -18,7 +18,7 @@ window.PORTFOLIO_DATA = {
     heroEyebrow: "VIDEO EDITOR · COLORIST · PHOTOGRAPHER",
     heroHeadline: "Crafting frames that hold attention.",
     heroSubheadline:
-      "Commercial video editing, vertical real estate & event reels, editorial photography, and Canon C-Log 3 color grading — crafted to tell clear, memorable visual stories.",
+      "Commercial video editing, vertical real estate & event reels, editorial photography, and color grading — crafted to tell clear, memorable visual stories.",
     heroImage: "assets/images/hero-portrait.jpg",
     email: "reaksarothmoni@gmail.com",
     socials: [
@@ -29,9 +29,9 @@ window.PORTFOLIO_DATA = {
     ],
     stats: [
       { value: "70+", label: "Videos Delivered" },
-      { value: "4K / C-Log3", label: "Color Pipeline" },
+      { value: "4K / Color", label: "Post Pipeline" },
       { value: "16:9 & 9:16", label: "Multi-Format Cuts" },
-      { value: "Canon & Sony", label: "Camera Systems" }
+      { value: "End-to-End", label: "Shoot to Master" }
     ]
   },
 
@@ -49,9 +49,11 @@ window.PORTFOLIO_DATA = {
   },
 
   // --------------------------------------------------------------------------
-  // 1. LONG-FORM VIDEO EDITING (16:9 Widescreen — from Confirm 1 & Confirm Video 1)
+  // 1. LONG-FORM VIDEO EDITING (16:9 Widescreen — Confirm Video 1 + Highlights)
+  // Categories: Commercial, Event, Documentary, Corporate, Promotion
   // --------------------------------------------------------------------------
   videos: [
+    // --- COMMERCIAL ---
     {
       id: "long-bus-tvc",
       title: "School Bus Commercial Spot",
@@ -83,6 +85,68 @@ window.PORTFOLIO_DATA = {
         "Full promotional television commercial built for clear storytelling, crisp motion titles, and polished broadcast audio."
     },
     {
+      id: "cv1-01",
+      title: "Executive Brand Commercial",
+      client: "Commercial Film",
+      category: "Commercial",
+      duration: "01:15",
+      year: "2025",
+      role: "Editor · Color Grade · Audio Mix",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "4K UHD · Commercial Preview",
+      thumbnail: "assets/images/thumbs/cv1-01.jpg",
+      videoUrl: "assets/videos/cv1-01.mp4",
+      summary:
+        "Polished executive-led commercial spot combining crisp framing, clear messaging, and natural commercial color grading."
+    },
+    {
+      id: "cv1-05",
+      title: "Campus Spotlight Commercial",
+      client: "Commercial Film",
+      category: "Commercial",
+      duration: "01:15",
+      year: "2025",
+      role: "Editor · Color Grade · Sound",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "4K UHD · Commercial Preview",
+      thumbnail: "assets/images/thumbs/cv1-05.jpg",
+      videoUrl: "assets/videos/cv1-05.mp4",
+      summary:
+        "Character-driven campus commercial cut with smooth pacing, clean dialogue mix, and bright broadcast polish."
+    },
+    {
+      id: "cv1-12",
+      title: "New Campus Launch Spot",
+      client: "Commercial Film",
+      category: "Commercial",
+      duration: "00:21",
+      year: "2025",
+      role: "Motion Titles · Edit · Grade",
+      tools: "After Effects · Premiere Pro",
+      deliverable: "1080p HD · Broadcast Spot",
+      thumbnail: "assets/images/thumbs/cv1-12.jpg",
+      videoUrl: "assets/videos/cv1-12.mp4",
+      summary:
+        "High-impact 21-second architectural campus reveal designed for television and digital launch campaigns."
+    },
+    {
+      id: "cv1-02",
+      title: "Construction Progress Commercial",
+      client: "Facility Film",
+      category: "Commercial",
+      duration: "00:34",
+      year: "2025",
+      role: "Videographer · Edit · Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Progress Cut",
+      thumbnail: "assets/images/thumbs/cv1-02.jpg",
+      videoUrl: "assets/videos/cv1-02.mp4",
+      summary:
+        "Dynamic site-progress showcase highlighting active build milestones with crisp daylight grading."
+    },
+
+    // --- EVENT ---
+    {
       id: "long-highlight",
       title: "Annual Event Highlight Film",
       client: "Featured Highlight",
@@ -113,6 +177,173 @@ window.PORTFOLIO_DATA = {
         "Vibrant outdoor trip highlight filled with high-frame-rate action cuts, upbeat music sync, and punchy summer tones."
     },
     {
+      id: "long-graduation",
+      title: "Graduation Ceremony Film",
+      client: "Ceremony Coverage",
+      category: "Event",
+      duration: "01:30",
+      year: "2025",
+      role: "Multi-Cam Editor · Audio Mastering",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Highlight Preview",
+      thumbnail: "assets/images/thumbs/long-graduation.jpg",
+      videoUrl: "assets/videos/long-graduation.mp4",
+      summary:
+        "Emotional milestone coverage combining stage speeches, proud family reactions, and cinematic ceremony highlights."
+    },
+    {
+      id: "cv1-03",
+      title: "Cyclo Cultural Event",
+      client: "Community Event",
+      category: "Event",
+      duration: "01:01",
+      year: "2025",
+      role: "Videographer · Editor · Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Event Recap",
+      thumbnail: "assets/images/thumbs/cv1-03.jpg",
+      videoUrl: "assets/videos/cv1-03.mp4",
+      summary:
+        "Lively Phnom Penh street event edit capturing the colorful cyclo parade, participant smiles, and upbeat city atmosphere."
+    },
+    {
+      id: "cv1-06",
+      title: "Open House Event Highlight",
+      client: "Campus Event",
+      category: "Event",
+      duration: "01:06",
+      year: "2025",
+      role: "Editor · Music Sync · Color",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Event Recap",
+      thumbnail: "assets/images/thumbs/cv1-06.jpg",
+      videoUrl: "assets/videos/cv1-06.mp4",
+      summary:
+        "Energetic open house recap highlighting campus tours, family engagement, and interactive booth activities."
+    },
+    {
+      id: "cv1-07",
+      title: "Open House Seminar Event",
+      client: "Event Coverage",
+      category: "Event",
+      duration: "01:15",
+      year: "2025",
+      role: "Editor · Titles · Audio Mix",
+      tools: "Premiere Pro · After Effects",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/cv1-07.jpg",
+      videoUrl: "assets/videos/cv1-07.mp4",
+      summary:
+        "Fast-moving seminar highlight blending host introductions, speaker clips, and attendee moments."
+    },
+    {
+      id: "cv1-08",
+      title: "Spelling Bee Finals",
+      client: "Academic Competition",
+      category: "Event",
+      duration: "01:15",
+      year: "2025",
+      role: "Multi-Cam Edit · Lower Thirds · Audio",
+      tools: "Premiere Pro · After Effects",
+      deliverable: "4K UHD · Preview Cut",
+      thumbnail: "assets/images/thumbs/cv1-08.jpg",
+      videoUrl: "assets/videos/cv1-08.mp4",
+      summary:
+        "Competition highlight reel featuring custom contestant lower thirds, clear stage audio, and suspenseful pacing."
+    },
+    {
+      id: "cv1-22",
+      title: "Spelling Bee Competition",
+      client: "Academic Event",
+      category: "Event",
+      duration: "00:47",
+      year: "2025",
+      role: "Editor · Audio Cleanup · Color",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Recap Cut",
+      thumbnail: "assets/images/thumbs/cv1-22.jpg",
+      videoUrl: "assets/videos/cv1-22.mp4",
+      summary:
+        "Concise event highlight capturing student stage confidence and supportive audience energy."
+    },
+    {
+      id: "cv1-13",
+      title: "Campus Football Match",
+      client: "Sports Event",
+      category: "Event",
+      duration: "01:08",
+      year: "2025",
+      role: "Sports Camera · Fast-Cut Edit",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Match Recap",
+      thumbnail: "assets/images/thumbs/cv1-13.jpg",
+      videoUrl: "assets/videos/cv1-13.mp4",
+      summary:
+        "Upbeat sports recap capturing team walkouts, match action, and sidelines energy with punchy beat cuts."
+    },
+    {
+      id: "cv1-17",
+      title: "Football Tournament Update",
+      client: "Sports Coverage",
+      category: "Event",
+      duration: "01:08",
+      year: "2025",
+      role: "Editor · Action Pacing · Color",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Update Cut",
+      thumbnail: "assets/images/thumbs/cv1-17.jpg",
+      videoUrl: "assets/videos/cv1-17.mp4",
+      summary:
+        "Updated match highlight reel delivering fast-paced game moments ready for social sharing."
+    },
+    {
+      id: "cv1-14",
+      title: "Graduation Celebration",
+      client: "Ceremony Event",
+      category: "Event",
+      duration: "01:15",
+      year: "2025",
+      role: "Event Editor · Sound · Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/cv1-14.jpg",
+      videoUrl: "assets/videos/cv1-14.mp4",
+      summary:
+        "Warm celebration recap covering event hospitality, smiling families, and ceremony milestones."
+    },
+    {
+      id: "cv1-15",
+      title: "CIMB Unity Charity Marathon",
+      client: "Charity Sports Event",
+      category: "Event",
+      duration: "00:49",
+      year: "2025",
+      role: "Event Videographer · Editor · Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Event Promo",
+      thumbnail: "assets/images/thumbs/cv1-15.jpg",
+      videoUrl: "assets/videos/cv1-15.mp4",
+      summary:
+        "High-energy charity run feature edited to rally community participation and capture race-day spirit."
+    },
+    {
+      id: "cv1-26",
+      title: "Khmer New Year Celebration",
+      client: "Cultural Event",
+      category: "Event",
+      duration: "01:15",
+      year: "2025",
+      role: "Event Edit · Cultural Titles · Grade",
+      tools: "Premiere Pro · After Effects",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/cv1-26.jpg",
+      videoUrl: "assets/videos/cv1-26.mp4",
+      summary:
+        "Festive Khmer New Year celebration coverage highlighting traditional activities, games, and joyful group moments."
+    },
+
+    // --- DOCUMENTARY ---
+    {
       id: "long-kampong-som",
       title: "Kampong Som Coastal Field Trip",
       client: "Travel & Field Documentary",
@@ -128,20 +359,112 @@ window.PORTFOLIO_DATA = {
         "Coastal expedition film capturing travel moments, group activities, and warm natural daylight across Kampong Som."
     },
     {
-      id: "long-graduation",
-      title: "Graduation Ceremony Film",
-      client: "Ceremony Coverage",
-      category: "Event",
+      id: "long-interview",
+      title: "Parent Testimonial Interview",
+      client: "Documentary Interview",
+      category: "Documentary",
       duration: "01:30",
       year: "2025",
-      role: "Multi-Cam Editor · Audio Mastering",
-      tools: "Premiere Pro · DaVinci Resolve",
-      deliverable: "1080p HD · Highlight Preview",
-      thumbnail: "assets/images/thumbs/long-graduation.jpg",
-      videoUrl: "assets/videos/long-graduation.mp4",
+      role: "Story Cut · B-Roll Assembly · Audio Cleanup",
+      tools: "Premiere Pro · Audition",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/long-interview.jpg",
+      videoUrl: "assets/videos/long-interview.mp4",
       summary:
-        "Emotional milestone coverage combining stage speeches, proud family reactions, and cinematic ceremony highlights."
+        "Warm, authentic interview piece balancing clean dialogue mixing with supportive B-roll storytelling."
     },
+    {
+      id: "cv1-04",
+      title: "Campus Story Feature",
+      client: "Brand Documentary",
+      category: "Documentary",
+      duration: "01:15",
+      year: "2025",
+      role: "Story Editor · Color · Audio Mix",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/cv1-04.jpg",
+      videoUrl: "assets/videos/cv1-04.mp4",
+      summary:
+        "Atmospheric documentary-style feature showcasing curriculum depth, facilities, and authentic daily moments."
+    },
+    {
+      id: "cv1-10",
+      title: "Parent & Teacher Story",
+      client: "Interview Documentary",
+      category: "Documentary",
+      duration: "01:15",
+      year: "2025",
+      role: "Interview Edit · Subtitles · Audio",
+      tools: "Premiere Pro · Audition",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/cv1-10.jpg",
+      videoUrl: "assets/videos/cv1-10.mp4",
+      summary:
+        "Heartfelt parent testimonial framed cleanly with dual-camera pacing, balanced audio, and bilingual subtitles."
+    },
+    {
+      id: "cv1-11",
+      title: "Early Years Teacher Profile",
+      client: "People Documentary",
+      category: "Documentary",
+      duration: "01:15",
+      year: "2025",
+      role: "Profile Edit · Motion Graphics · Audio",
+      tools: "Premiere Pro · After Effects",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/cv1-11.jpg",
+      videoUrl: "assets/videos/cv1-11.mp4",
+      summary:
+        "Bright teacher spotlight combining interview storytelling with playful custom title graphics."
+    },
+    {
+      id: "cv1-18",
+      title: "Campus Nurse Feature",
+      client: "Health & Care Story",
+      category: "Documentary",
+      duration: "01:15",
+      year: "2025",
+      role: "Editor · Audio Mix · Color",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/cv1-18.jpg",
+      videoUrl: "assets/videos/cv1-18.mp4",
+      summary:
+        "Informative documentary portrait spotlighting student health, care routines, and friendly wellness support."
+    },
+    {
+      id: "cv1-19",
+      title: "Health & Nutrition Story",
+      client: "Wellness Feature",
+      category: "Documentary",
+      duration: "01:15",
+      year: "2025",
+      role: "Story Edit · B-Roll · Sound",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Preview Cut",
+      thumbnail: "assets/images/thumbs/cv1-19.jpg",
+      videoUrl: "assets/videos/cv1-19.mp4",
+      summary:
+        "Clean editorial wellness feature teaching nutrition habits with soft bright grading and natural dialogue."
+    },
+    {
+      id: "cv1-20",
+      title: "Parent Q&A Feature",
+      client: "Community Documentary",
+      category: "Documentary",
+      duration: "01:15",
+      year: "2025",
+      role: "Editor · Audio Cleanup · Grade",
+      tools: "Premiere Pro · Audition",
+      deliverable: "4K UHD · Preview Cut",
+      thumbnail: "assets/images/thumbs/cv1-20.jpg",
+      videoUrl: "assets/videos/cv1-20.mp4",
+      summary:
+        "Q&A style documentary episode answering parent questions with crisp sound and supportive campus footage."
+    },
+
+    // --- CORPORATE ---
     {
       id: "long-mou-signing",
       title: "Official MOU Signing Ceremony",
@@ -158,19 +481,96 @@ window.PORTFOLIO_DATA = {
         "Formal executive ceremony edit designed for press, partner announcements, and institutional social channels."
     },
     {
-      id: "long-interview",
-      title: "Parent Testimonial Interview",
-      client: "Documentary Interview",
+      id: "cv1-16",
+      title: "Partnership MOU Recap",
+      client: "Corporate Event",
       category: "Corporate",
-      duration: "01:30",
+      duration: "01:02",
       year: "2025",
-      role: "Story Cut · B-Roll Assembly · Audio Cleanup",
-      tools: "Premiere Pro · Audition",
-      deliverable: "1080p HD · Preview Cut",
-      thumbnail: "assets/images/thumbs/long-interview.jpg",
-      videoUrl: "assets/videos/long-interview.mp4",
+      role: "Corporate Edit · Titles · Color",
+      tools: "Premiere Pro · After Effects",
+      deliverable: "1080p HD · Official Recap",
+      thumbnail: "assets/images/thumbs/cv1-16.jpg",
+      videoUrl: "assets/videos/cv1-16.mp4",
       summary:
-        "Warm, authentic interview piece balancing clean dialogue mixing with supportive B-roll storytelling."
+        "Refined Memorandum of Understanding recap featuring formal title cards and clean corporate pacing."
+    },
+    {
+      id: "cv1-24",
+      title: "Executive MOU Coverage",
+      client: "Corporate Partnership",
+      category: "Corporate",
+      duration: "00:58",
+      year: "2025",
+      role: "Camera · Edit · Color Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Executive Recap",
+      thumbnail: "assets/images/thumbs/cv1-24.jpg",
+      videoUrl: "assets/videos/cv1-24.mp4",
+      summary:
+        "On-location leadership partnership edit capturing formal handshakes, campus walkthroughs, and press moments."
+    },
+
+    // --- PROMOTION ---
+    {
+      id: "cv1-21",
+      title: "Campus Choice Promotion",
+      client: "Enrollment Campaign",
+      category: "Promotion",
+      duration: "01:15",
+      year: "2025",
+      role: "Editor · Subtitles · Color Grade",
+      tools: "Premiere Pro · After Effects",
+      deliverable: "1080p HD · Promo Preview",
+      thumbnail: "assets/images/thumbs/cv1-21.jpg",
+      videoUrl: "assets/videos/cv1-21.mp4",
+      summary:
+        "Student-hosted promotional campaign guiding prospective families through campus spaces and programs."
+    },
+    {
+      id: "cv1-09",
+      title: "Summer Class Enrollment Promo",
+      client: "Seasonal Promotion",
+      category: "Promotion",
+      duration: "01:15",
+      year: "2025",
+      role: "Editor · Graphics · Sound",
+      tools: "Premiere Pro · After Effects",
+      deliverable: "1080p HD · Social Promo",
+      thumbnail: "assets/images/thumbs/cv1-09.jpg",
+      videoUrl: "assets/videos/cv1-09.mp4",
+      summary:
+        "Bright, engaging seasonal promo showcasing interactive summer learning activities and enrollment calls-to-action."
+    },
+    {
+      id: "cv1-23",
+      title: "Campus Lifestyle Promo",
+      client: "Brand Promotion",
+      category: "Promotion",
+      duration: "00:42",
+      year: "2025",
+      role: "Videographer · Edit · Grade",
+      tools: "Premiere Pro · DaVinci Resolve",
+      deliverable: "1080p HD · Digital Promo",
+      thumbnail: "assets/images/thumbs/cv1-23.jpg",
+      videoUrl: "assets/videos/cv1-23.mp4",
+      summary:
+        "Upbeat 42-second lifestyle promo shot outdoors with sunlit highlights and crisp modern framing."
+    },
+    {
+      id: "cv1-25",
+      title: "Special Enrollment Offer Promo",
+      client: "Digital Ad Campaign",
+      category: "Promotion",
+      duration: "00:52",
+      year: "2025",
+      role: "Promo Edit · Motion Offers · Audio",
+      tools: "After Effects · Premiere Pro",
+      deliverable: "1080p HD · Ad Cut",
+      thumbnail: "assets/images/thumbs/cv1-25.jpg",
+      videoUrl: "assets/videos/cv1-25.mp4",
+      summary:
+        "Conversion-focused promotional ad combining presenter delivery with bold offer graphics for quick viewer action."
     }
   ],
 
@@ -414,7 +814,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 4. COLOR GRADING — REAL CANON C-LOG 3 BEFORE / AFTER (4Q5A3821.mov)
+  // 4. COLOR GRADING — REAL CANON C-LOG 3 BEFORE / AFTER
   // --------------------------------------------------------------------------
   colorGrades: [
     {
@@ -454,7 +854,7 @@ window.PORTFOLIO_DATA = {
       beforeImage: "assets/images/grades/clog-1-before.jpg",
       afterImage: "assets/images/grades/clog-1-after.jpg",
       notes:
-        "Converted flat Canon C-Log 3 exterior gimbal footage (`4Q5A3821.mov`) to balanced commercial Rec.709 — restoring deep navy suit shadows, warm sandstone architecture, natural greenery, and soft cloud highlight roll-off."
+        "Converted flat Canon C-Log 3 exterior gimbal footage (4Q5A3821.mov) to balanced commercial Rec.709 — restoring deep navy suit shadows, warm sandstone architecture, natural greenery, and soft cloud highlight roll-off."
     }
   ],
 
