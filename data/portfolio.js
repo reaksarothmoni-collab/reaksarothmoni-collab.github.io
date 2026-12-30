@@ -455,32 +455,6 @@ window.PORTFOLIO_DATA = {
       afterImage: "assets/images/grades/clog-1-after.jpg",
       notes:
         "Converted flat Canon C-Log 3 exterior gimbal footage (`4Q5A3821.mov`) to balanced commercial Rec.709 — restoring deep navy suit shadows, warm sandstone architecture, natural greenery, and soft cloud highlight roll-off."
-    },
-    {
-      id: "clog-2",
-      title: "Campus Exterior — Warm Golden Film Look",
-      cameraProfile: "Canon EOS R6 Mark II · Canon Log 3 (C-Log 3)",
-      lookProfile: "C-Log 3 → Warm Tungsten & Soft Teal Shadows",
-      software: "DaVinci Resolve Studio",
-      beforeLabel: "BEFORE · CANON C-LOG 3",
-      afterLabel: "AFTER · GOLDEN FILM GRADE",
-      beforeImage: "assets/images/grades/clog-2-before.jpg",
-      afterImage: "assets/images/grades/clog-2-after.jpg",
-      notes:
-        "Filmic warm-highlight grade derived from the same C-Log 3 clip, pushing golden sunlit tones into the arched facade while keeping clean cool depth in the glass reflections and shadows."
-    },
-    {
-      id: "clog-3",
-      title: "Campus Exterior — Crisp Editorial Daylight",
-      cameraProfile: "Canon EOS R6 Mark II · Canon Log 3 (C-Log 3)",
-      lookProfile: "C-Log 3 → Neutral Architectural Editorial",
-      software: "DaVinci Resolve Studio",
-      beforeLabel: "BEFORE · CANON C-LOG 3",
-      afterLabel: "AFTER · EDITORIAL GRADE",
-      beforeImage: "assets/images/grades/clog-3-before.jpg",
-      afterImage: "assets/images/grades/clog-3-after.jpg",
-      notes:
-        "Neutral, crisp architectural look tailored for corporate and real estate films — clean concrete tones, accurate flag colors, and punchy micro-contrast without clipping sky detail."
     }
   ],
 
