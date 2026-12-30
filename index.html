@@ -23,7 +23,7 @@
   />
 
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
-  <link rel="stylesheet" href="css/styles.css?v=21" />
+  <link rel="stylesheet" href="css/styles.css?v=22" />
 </head>
 <body>
   <!-- Subtle cinematic grain overlay -->
@@ -448,9 +448,15 @@
             <span class="mono-tag" id="video-modal-category"></span>
             <h3 id="video-modal-title"></h3>
           </div>
-          <a id="video-modal-external" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
-            Open Source &nearr;
-          </a>
+          <div class="video-modal-actions">
+            <div class="quality-switcher" id="video-quality-switcher" role="group" aria-label="Select video quality" hidden>
+              <span class="quality-label">Quality</span>
+              <div class="quality-btns" id="video-quality-btns"></div>
+            </div>
+            <a id="video-modal-external" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+              Open Source &nearr;
+            </a>
+          </div>
         </div>
         <p id="video-modal-summary" class="video-modal-summary"></p>
         <div class="video-modal-specs" id="video-modal-specs"></div>
@@ -494,7 +500,7 @@
   <!-- Subtle Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data/portfolio.js?v=21"></script>
-  <script src="js/app.js?v=21"></script>
+  <script src="data/portfolio.js?v=22"></script>
+  <script src="js/app.js?v=22"></script>
 </body>
 </html>

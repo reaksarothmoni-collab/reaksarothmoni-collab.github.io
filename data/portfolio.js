@@ -45,6 +45,11 @@ window.PORTFOLIO_DATA = {
     tools: "Premiere Pro · DaVinci Resolve · After Effects",
     thumbnail: "assets/images/thumbs/long-highlight.jpg",
     videoUrl: "assets/videos/long-highlight.mp4",
+    qualities: [
+      { label: "1080p", url: "assets/videos/long-highlight-1080p.mp4" },
+      { label: "720p",  url: "assets/videos/long-highlight.mp4" },
+      { label: "480p",  url: "assets/videos/long-highlight-480p.mp4" }
+    ],
     description:
       "Curated highlight reel showcasing commercial spots, campus campaigns, live events, and storytelling edits."
   },
@@ -67,6 +72,11 @@ window.PORTFOLIO_DATA = {
       deliverable: "4K UHD Master · Web Streaming Cut",
       thumbnail: "assets/images/thumbs/long-bus-tvc.jpg",
       videoUrl: "assets/videos/long-bus-tvc.mp4",
+      qualities: [
+        { label: "1080p", url: "assets/videos/long-bus-tvc-1080p.mp4" },
+        { label: "720p",  url: "assets/videos/long-bus-tvc.mp4" },
+        { label: "480p",  url: "assets/videos/long-bus-tvc-480p.mp4" }
+      ],
       summary:
         "Commercial brand spot highlighting daily transport safety and comfort with clean rhythmic pacing and bright commercial grading."
     },
@@ -82,6 +92,11 @@ window.PORTFOLIO_DATA = {
       deliverable: "4K 16:9 Broadcast & Digital Master",
       thumbnail: "assets/images/thumbs/long-brand-tvc.jpg",
       videoUrl: "assets/videos/long-brand-tvc.mp4",
+      qualities: [
+        { label: "1080p", url: "assets/videos/long-brand-tvc-1080p.mp4" },
+        { label: "720p",  url: "assets/videos/long-brand-tvc.mp4" },
+        { label: "480p",  url: "assets/videos/long-brand-tvc-480p.mp4" }
+      ],
       summary:
         "Full promotional television commercial built for clear storytelling, crisp motion titles, and polished broadcast audio."
     },
@@ -174,6 +189,11 @@ window.PORTFOLIO_DATA = {
       deliverable: "4K UHD · Preview Cut",
       thumbnail: "assets/images/thumbs/bl1-02.jpg",
       videoUrl: "assets/videos/bl1-02.mp4",
+      qualities: [
+        { label: "1080p", url: "assets/videos/bl1-02-1080p.mp4" },
+        { label: "720p",  url: "assets/videos/bl1-02.mp4" },
+        { label: "480p",  url: "assets/videos/bl1-02-480p.mp4" }
+      ],
       summary:
         "Smooth widescreen villa walkthrough guiding viewers from grand foyer through furnished modern living areas."
     },
@@ -311,6 +331,11 @@ window.PORTFOLIO_DATA = {
       deliverable: "4K Highlight Reel (Preview Cut)",
       thumbnail: "assets/images/thumbs/long-highlight.jpg",
       videoUrl: "assets/videos/long-highlight.mp4",
+      qualities: [
+        { label: "1080p", url: "assets/videos/long-highlight-1080p.mp4" },
+        { label: "720p",  url: "assets/videos/long-highlight.mp4" },
+        { label: "480p",  url: "assets/videos/long-highlight-480p.mp4" }
+      ],
       summary:
         "High-energy multi-camera event highlight reel weaving crowd energy, keynote moments, and dynamic transitions."
     },
@@ -326,6 +351,11 @@ window.PORTFOLIO_DATA = {
       deliverable: "4K UHD · Fast-Paced Recap",
       thumbnail: "assets/images/thumbs/long-waterpark.jpg",
       videoUrl: "assets/videos/long-waterpark.mp4",
+      qualities: [
+        { label: "1080p", url: "assets/videos/long-waterpark-1080p.mp4" },
+        { label: "720p",  url: "assets/videos/long-waterpark.mp4" },
+        { label: "480p",  url: "assets/videos/long-waterpark-480p.mp4" }
+      ],
       summary:
         "Vibrant outdoor trip highlight filled with high-frame-rate action cuts, upbeat music sync, and punchy summer tones."
     },
@@ -554,6 +584,11 @@ window.PORTFOLIO_DATA = {
       deliverable: "4K UHD · Coastal Travel Film",
       thumbnail: "assets/images/thumbs/long-kampong-som.jpg",
       videoUrl: "assets/videos/long-kampong-som.mp4",
+      qualities: [
+        { label: "1080p", url: "assets/videos/long-kampong-som-1080p.mp4" },
+        { label: "720p",  url: "assets/videos/long-kampong-som.mp4" },
+        { label: "480p",  url: "assets/videos/long-kampong-som-480p.mp4" }
+      ],
       summary:
         "Coastal expedition film capturing travel moments, group activities, and warm natural daylight across Kampong Som."
     },
@@ -722,6 +757,11 @@ window.PORTFOLIO_DATA = {
       deliverable: "4K UHD · Official Recap",
       thumbnail: "assets/images/thumbs/long-mou-signing.jpg",
       videoUrl: "assets/videos/long-mou-signing.mp4",
+      qualities: [
+        { label: "1080p", url: "assets/videos/long-mou-signing-1080p.mp4" },
+        { label: "720p",  url: "assets/videos/long-mou-signing.mp4" },
+        { label: "480p",  url: "assets/videos/long-mou-signing-480p.mp4" }
+      ],
       summary:
         "Formal executive ceremony edit designed for press, partner announcements, and institutional social channels."
     },
@@ -852,6 +892,11 @@ window.PORTFOLIO_DATA = {
       tools: "Premiere Pro · DaVinci Resolve",
       thumbnail: "assets/images/thumbs/reel-twin-villa.jpg",
       videoUrl: "assets/reels/reel-twin-villa.mp4",
+      qualities: [
+        { label: "1080p", url: "assets/reels/reel-twin-villa-1080p.mp4" },
+        { label: "720p",  url: "assets/reels/reel-twin-villa.mp4" },
+        { label: "480p",  url: "assets/reels/reel-twin-villa-480p.mp4" }
+      ],
       summary:
         "Vertical property showcase highlighting exterior architecture, spacious interiors, and smooth gimbal pacing."
     },
@@ -969,6 +1014,11 @@ window.PORTFOLIO_DATA = {
       tools: "3D Render · After Effects · Premiere Pro",
       thumbnail: "assets/images/thumbs/reel-newyear-3d.jpg",
       videoUrl: "assets/reels/reel-newyear-3d.mp4",
+      qualities: [
+        { label: "1080p", url: "assets/reels/reel-newyear-3d-1080p.mp4" },
+        { label: "720p",  url: "assets/reels/reel-newyear-3d.mp4" },
+        { label: "480p",  url: "assets/reels/reel-newyear-3d-480p.mp4" }
+      ],
       summary:
         "Full vertical 3D countdown animation featuring a sculpted villa facade, animated fountain, spotlights, and golden 3D typography."
     },

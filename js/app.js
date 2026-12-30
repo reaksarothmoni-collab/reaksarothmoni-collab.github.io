@@ -193,7 +193,8 @@
           role: showreel.role,
           tools: showreel.tools,
           summary: showreel.description,
-          videoUrl: showreel.videoUrl
+          videoUrl: showreel.videoUrl,
+          qualities: showreel.qualities
         },
         false
       );
@@ -773,13 +774,65 @@
     const dialog = $("#video-modal-dialog");
     dialog.classList.toggle("is-vertical", Boolean(isVertical));
 
-    $("#video-stage").innerHTML = buildEmbedMarkup(item.videoUrl, item.thumbnail);
+    const qualities = Array.isArray(item.qualities) && item.qualities.length ? item.qualities : null;
+    const defaultSource = qualities
+      ? (qualities.find((q) => q.label === "720p") || qualities[0])
+      : { label: "HD", url: item.videoUrl };
+
+    $("#video-stage").innerHTML = buildEmbedMarkup(defaultSource.url, item.thumbnail);
     $("#video-modal-category").textContent = item.client
       ? `${item.category} · ${item.client}`
       : item.category;
     $("#video-modal-title").textContent = item.title;
     $("#video-modal-summary").textContent = item.summary || "";
-    $("#video-modal-external").href = item.videoUrl || "#";
+    $("#video-modal-external").href = defaultSource.url || "#";
+
+    // Quality switcher button bar (appears whenever video has multiple real resolutions)
+    const switcher = $("#video-quality-switcher");
+    const btnWrap = $("#video-quality-btns");
+    if (switcher && btnWrap) {
+      if (qualities && qualities.length > 1) {
+        switcher.hidden = false;
+        btnWrap.innerHTML = qualities
+          .map(
+            (q) =>
+              `<button type="button" class="quality-btn ${q.label === defaultSource.label ? "is-active" : ""}" data-q-label="${escapeAttr(q.label)}" data-q-url="${escapeAttr(q.url)}">${escapeHtml(q.label)}</button>`
+          )
+          .join("");
+
+        $$(".quality-btn", btnWrap).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const newUrl = btn.dataset.qUrl;
+            const newLabel = btn.dataset.qLabel;
+            const videoEl = $("#video-stage video");
+            if (!videoEl || !newUrl || btn.classList.contains("is-active")) return;
+
+            const savedTime = videoEl.currentTime || 0;
+            const wasPlaying = !videoEl.paused;
+
+            $$(".quality-btn", btnWrap).forEach((b) => b.classList.toggle("is-active", b === btn));
+            $("#video-modal-external").href = newUrl;
+
+            videoEl.src = newUrl;
+            videoEl.load();
+            videoEl.addEventListener(
+              "loadedmetadata",
+              () => {
+                if (savedTime > 0 && savedTime < (videoEl.duration || Infinity)) {
+                  videoEl.currentTime = savedTime;
+                }
+                if (wasPlaying) videoEl.play().catch(() => {});
+              },
+              { once: true }
+            );
+            showToast(`Switched quality to ${newLabel}`);
+          });
+        });
+      } else {
+        switcher.hidden = true;
+        btnWrap.innerHTML = "";
+      }
+    }
 
     const specs = [];
     if (item.role) specs.push({ label: "Role", val: item.role });
