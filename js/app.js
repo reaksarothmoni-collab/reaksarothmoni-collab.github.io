@@ -102,6 +102,8 @@
     const emailLink = $("#contact-email-link");
     emailLink.textContent = profile.email;
     emailLink.href = `mailto:${profile.email}`;
+    const sendEmailBtn = $("#send-email-btn");
+    if (sendEmailBtn) sendEmailBtn.href = `mailto:${profile.email}`;
 
     $("#social-links").innerHTML = profile.socials
       .map(
@@ -594,42 +596,6 @@
       } catch {
         showToast(`Email: ${email}`);
       }
-    });
-
-    // Contact form (Formspree if configured, otherwise smart mailto fallback)
-    const form = $("#contact-form");
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fd = new FormData(form);
-      const name = fd.get("name")?.toString().trim() || "";
-      const email = fd.get("email")?.toString().trim() || "";
-      const projectType = fd.get("projectType")?.toString().trim() || "Project Inquiry";
-      const message = fd.get("message")?.toString().trim() || "";
-
-      const endpoint = (data.profile.formspreeEndpoint || "").trim();
-      if (endpoint) {
-        try {
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { Accept: "application/json" },
-            body: fd
-          });
-          if (res.ok) {
-            form.reset();
-            showToast("Inquiry sent! I'll reply within 24 hours.");
-            return;
-          }
-        } catch {
-          // Fall through to mailto fallback
-        }
-      }
-
-      const subject = encodeURIComponent(`[Portfolio Inquiry] ${projectType} — ${name}`);
-      const body = encodeURIComponent(
-        `Hi ${data.profile.fullName},\n\nName: ${name}\nReply Email: ${email}\nProject Type: ${projectType}\n\nBrief:\n${message}\n`
-      );
-      window.location.href = `mailto:${data.profile.email}?subject=${subject}&body=${body}`;
-      showToast("Opening your email app with your brief...");
     });
 
     // Global keyboard shortcuts for modals

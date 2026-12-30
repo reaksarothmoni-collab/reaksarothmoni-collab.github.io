@@ -18,7 +18,7 @@ window.PORTFOLIO_DATA = {
     fullName: "Alex Rivera",           // Your full name
     role: "Video Editor & Photographer",
     location: "Los Angeles · Remote Worldwide",
-    availability: "Available for Q1–Q2 Bookings",
+    availability: "Open to Full-Time & Freelance",
     availableNow: true,                // Set false to change status dot to amber
     heroEyebrow: "VIDEO EDITOR · COLORIST · PHOTOGRAPHER",
     heroHeadline: "Crafting frames that hold attention.",
@@ -26,9 +26,6 @@ window.PORTFOLIO_DATA = {
       "Commercial video editing, high-retention short-form reels, editorial photography, and filmic DaVinci Resolve color grading — built to make brands and stories unforgettable.",
     heroImage: "assets/images/hero-cinema.jpg",
     email: "hello@alexrivera.studio",
-    // Optional: Paste a free https://formspree.io/f/your-id URL to receive form
-    // messages directly to your inbox. Leave empty "" to use mailto fallback.
-    formspreeEndpoint: "",
     socials: [
       { label: "YouTube", url: "https://youtube.com", handle: "@alexriverafilm" },
       { label: "Instagram", url: "https://instagram.com", handle: "@alexrivera.visuals" },

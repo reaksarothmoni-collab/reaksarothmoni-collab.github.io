@@ -1205,17 +1205,23 @@ button {
 
 .contact-card {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 44px;
-  padding: 42px;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 36px;
+  align-items: center;
+  padding: 40px;
   border-radius: var(--radius-lg);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
 }
 
+.contact-right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 .direct-email-box {
-  margin: 28px 0 22px;
-  padding: 18px 20px;
+  padding: 20px 22px;
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--border);
@@ -1224,6 +1230,12 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+}
+
+.email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .email-address {
@@ -1256,65 +1268,6 @@ button {
 .social-link:hover {
   border-color: var(--accent-border);
   color: var(--text-primary);
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.field span {
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: #090b0f;
-  color: var(--text-primary);
-  transition: border-color 0.2s ease;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-
-.field textarea {
-  resize: vertical;
-  min-height: 104px;
-}
-
-.form-submit {
-  width: 100%;
-}
-
-.form-note {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  text-align: center;
 }
 
 /* ==========================================================================

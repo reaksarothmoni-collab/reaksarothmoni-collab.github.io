@@ -40,7 +40,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#contact" class="btn btn-primary btn-sm">Book / Contact</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Contact</a>
         <button
           class="menu-toggle"
           id="menu-toggle"
@@ -61,7 +61,7 @@
       <a href="#photos">Photography</a>
       <a href="#color">Color Grading</a>
       <a href="#about">About &amp; Workflow</a>
-      <a href="#contact" class="mobile-nav-cta">Book a Project</a>
+      <a href="#contact" class="mobile-nav-cta">Contact</a>
     </div>
   </header>
 
@@ -79,7 +79,7 @@
         <div class="hero-meta-row">
           <div class="availability-pill" id="availability-pill">
             <span class="status-dot" id="status-dot"></span>
-            <span id="availability-text">Available for Q1–Q2 Bookings</span>
+            <span id="availability-text">Open to Full-Time &amp; Freelance</span>
           </div>
           <span class="mono-tag" id="hero-location">Los Angeles · Remote Worldwide</span>
         </div>
@@ -273,18 +273,20 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 6. CONTACT & BOOKING                                                -->
+    <!-- 6. CONTACT                                                          -->
     <!-- =================================================================== -->
     <section class="section section-tinted" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="contact-card">
           <div class="contact-left">
             <span class="section-index">06 / CONTACT</span>
-            <h2 class="section-title" id="contact-heading">Let's build your next project.</h2>
+            <h2 class="section-title" id="contact-heading">Get in touch.</h2>
             <p class="section-desc">
-              Need an editor, photographer, or colorist? Send a quick brief or copy my email — I reply within 24 hours.
+              For hiring, client projects, or collaborations — reach out directly via email or social channels.
             </p>
+          </div>
 
+          <div class="contact-right">
             <div class="direct-email-box">
               <div>
                 <span class="mono-label">DIRECT EMAIL</span>
@@ -292,54 +294,18 @@
                   hello@alexrivera.studio
                 </a>
               </div>
-              <button type="button" class="btn btn-ghost btn-sm" id="copy-email-btn">
-                Copy Email
-              </button>
+              <div class="email-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="copy-email-btn">
+                  Copy Email
+                </button>
+                <a id="send-email-btn" href="mailto:hello@alexrivera.studio" class="btn btn-primary btn-sm">
+                  Send Email
+                </a>
+              </div>
             </div>
 
             <div class="social-links" id="social-links"></div>
           </div>
-
-          <form class="contact-form" id="contact-form">
-            <div class="form-row">
-              <label class="field">
-                <span>Your Name</span>
-                <input type="text" name="name" placeholder="Jordan Lee" required />
-              </label>
-              <label class="field">
-                <span>Email</span>
-                <input type="email" name="email" placeholder="jordan@brand.com" required />
-              </label>
-            </div>
-
-            <label class="field">
-              <span>Project Type</span>
-              <select name="projectType">
-                <option value="Long-Form Video Editing">Long-Form Video Editing</option>
-                <option value="Short-Form Reels / TikTok">Short-Form Reels / TikTok</option>
-                <option value="Photography Shoot">Photography Shoot</option>
-                <option value="Color Grading">Color Grading (DaVinci Resolve)</option>
-                <option value="Full Package (Shoot + Edit + Photo)">Full Package (Shoot + Edit + Photo)</option>
-              </select>
-            </label>
-
-            <label class="field">
-              <span>Project Brief &amp; Timeline</span>
-              <textarea
-                name="message"
-                rows="4"
-                placeholder="Tell me about the footage, vibe, deadline, or reference links..."
-                required
-              ></textarea>
-            </label>
-
-            <button type="submit" class="btn btn-primary btn-lg form-submit">
-              Send Project Inquiry
-            </button>
-            <p class="form-note" id="form-note">
-              Opens your email app automatically, or sends directly if Formspree is configured.
-            </p>
-          </form>
         </div>
       </div>
     </section>
