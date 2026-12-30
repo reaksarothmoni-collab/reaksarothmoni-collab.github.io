@@ -418,6 +418,19 @@ window.PORTFOLIO_DATA = {
   // --------------------------------------------------------------------------
   colorGrades: [
     {
+      id: "clog-5",
+      title: "Science Lab Experiment — Clean Rec.709 Grade",
+      cameraProfile: "Canon EOS R6 Mark II · Canon Log 3 (C-Log 3)",
+      lookProfile: "C-Log 3 → Crisp Lab Commercial Rec.709",
+      software: "DaVinci Resolve Studio",
+      beforeLabel: "BEFORE · CANON C-LOG 3",
+      afterLabel: "AFTER · LAB REC.709",
+      beforeImage: "assets/images/grades/clog-5-before.jpg",
+      afterImage: "assets/images/grades/clog-5-after.jpg",
+      notes:
+        "Balanced bright Canon C-Log 3 lab footage (4Q5A9691.mov) into clean commercial Rec.709 — anchoring deep shadows in the flask and hair, warming natural skin tones, keeping white lab coats crisp without clipping, and lifting blue and amber accent colors."
+    },
+    {
       id: "clog-4",
       title: "Classroom Documentary — Indoor C-Log 3 Grade",
       cameraProfile: "Canon EOS R6 Mark II · Canon Log 3 (C-Log 3)",
